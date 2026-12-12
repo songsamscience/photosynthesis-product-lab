@@ -4,11 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="1.1">
+<meta name="version" content="1.2">
 <meta name="description" content="잎의 일부를 검은 종이로 가리고 빛을 쬔 뒤 에탄올 물중탕으로 탈색하고 아이오딘-아이오딘화 칼륨 용액으로 녹말을 확인하며, 검정말 시험관의 향불·엽록체 관찰로 광합성 산물을 찾는 중학교 과학 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 광합성으로 만들어진 양분 확인하기">
 <meta property="og:description" content="내가 오려 붙인 검은 종이 모양이 잎에 남을까요? 탈색한 잎에 검출 용액을 떨어뜨려 광합성으로 만들어진 녹말을 찾아요">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://songsamscience.github.io/photosynthesis-product-lab/">
+<meta property="og:image" content="https://songsamscience.github.io/photosynthesis-product-lab/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="송쌤과학 가상실험실 | 광합성으로 만들어진 양분 확인하기 첫 화면">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" id="metaTheme" content="#101b28">
 <title>송쌤과학 가상실험실 | 광합성으로 만들어진 양분 확인하기</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23101b28'/%3E%3Cpath%20d='M8%2050C8%2026%2024%2010%2056%208c2%2030-16%2046-48%2042Z'%20fill='%233E8E41'/%3E%3Cpath%20d='M10%2049%2044%2018'%20stroke='%23BFD9A0'%20stroke-width='2'/%3E%3Cpath%20d='M34%2021l3.5%207.2%207.9%201.1-5.7%205.6%201.3%207.8L34%2039l-7%203.7%201.3-7.8-5.7-5.6%207.9-1.1Z'%20fill='%231E1E22'/%3E%3C/svg%3E">
@@ -16,7 +22,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>(function(){try{var t=localStorage.getItem('ssv-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}})();</script>
 <style>
-/* ═══════ 송쌤과학 중2 가상실험실 공통 껍데기 v3.1 (정식판 — 탭 · 학번·이름 · 학습 리포트) ═══════
+/* ═══════ 송쌤과학 중2 가상실험실 공통 껍데기 v3.2 (정식판 — 탭 · 학번·이름 · 학습 리포트) ═══════
    shell.css(v2) 전체 사본 + 탭·폼·대화상자 부품·휴대폰 아래 탭 내비. shell.css와 함께 넣지 않는다.
    ① 테마와 무관한 토큰 → ② 테마 토큰(두 블록, 같은 목록) → ③ 마감 기본층 → ④ 껍데기 부품
    실험실마다 달라지는 장면 토큰·배치는 각 실험실 src/app.css에 둔다. */
@@ -724,6 +730,26 @@ svg.thumb.white .dish-rim{fill:#fff}
   .ws-leaf figcaption{font-size:9pt;text-align:center}
   .ws-q{margin:6px 0 2px}
 }
+/* ── 직접 조작(v1.2, 중2 공용 drag.js) ── */
+.drop-zone{fill:none;stroke:none;pointer-events:none}
+.scene .drop-zone.drag-target{stroke:var(--pick);stroke-width:1.6;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+.scene .drop-zone.drag-target.drag-over{stroke-dasharray:none;stroke-width:2.6;fill:color-mix(in srgb,var(--pick) 12%,transparent)}
+.scene .obj.drag-src:focus-visible{filter:none}
+.scene .drag-src.dragging .ring{opacity:0}
+.sun-obj:not(.free){cursor:default}
+.sun-obj:not(.free) .hit{pointer-events:none}
+.sun-arc{fill:none;stroke:#fff;stroke-opacity:.7;stroke-width:1.2;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+.sun-tick{fill:#fff;opacity:.85}
+.sun-path{pointer-events:none}
+.carry-leaf{opacity:.92;pointer-events:none;filter:drop-shadow(2px 4px 2px #0000002e)}
+.foil{pointer-events:none}
+.tube-obj{cursor:grab}
+.leaf-bit{pointer-events:none;filter:drop-shadow(1px 2px 1px #00000030)}
+.leaf-bit-f{fill:#4E8E34;stroke:#2F5E1F;stroke-width:.6}
+.leaf-bit-v{fill:none;stroke:#2F5E1F;stroke-width:.5}
+.rinse-obj{cursor:grab}
+.navrow .undo-btn{padding:0 12px}
+.navrow .undo-btn:disabled{opacity:.45;cursor:default}
 
 </style>
 </head>
@@ -827,7 +853,7 @@ svg.thumb.white .dish-rim{fill:#fff}
         <p class="say" id="leafSay" aria-live="polite"></p>
         <div class="step-head"><p class="kick num" id="stepKick"></p><h3 id="stepTitle"></h3><p class="how" id="stepHow"></p></div>
         <div class="ctl" id="stepCtl"></div>
-        <div class="navrow"><button class="btn" id="prevBtn"></button><button class="btn primary" id="nextBtn"></button></div>
+        <div class="navrow"><button class="btn" id="prevBtn"></button><button class="btn undo-btn" id="undoLeaf" disabled aria-label="되돌리기 — 마지막 조작 하나 취소 (Ctrl+Z)" title="되돌리기 (Ctrl+Z)"></button><button class="btn primary" id="nextBtn"></button></div>
         <p class="fine" id="stepFine"></p>
       </div>
       <div class="runs" aria-labelledby="runsTitle">
@@ -858,6 +884,7 @@ svg.thumb.white .dish-rim{fill:#fff}
             <button data-obs="incense" aria-pressed="true">향불</button><button data-obs="scope" aria-pressed="false">현미경</button><button data-obs="test" aria-pressed="false">검출</button>
           </div>
           <div class="obs-ctl" id="obsCtl"></div>
+          <div class="navrow"><button class="btn undo-btn" id="undoEl" disabled aria-label="되돌리기 — 마지막 조작 하나 취소 (Ctrl+Z)" title="되돌리기 (Ctrl+Z)"></button></div>
         </div>
       </div>
       <div class="obs-wrap">
@@ -888,7 +915,7 @@ svg.thumb.white .dish-rim{fill:#fff}
 <div class="sr-only" id="live" aria-live="polite"></div>
 <div class="printview" id="printview"></div>
 <script>
-/* ═══════ 송쌤과학 중2 가상실험실 공통 껍데기 v3.1 (정식판) — 테마 · 전체화면 · 화면 탭 · 도움말 · 원리 카드 · 결과 저장 · 학번·이름 · 학습 리포트 연결 · 단축키 ═══════
+/* ═══════ 송쌤과학 중2 가상실험실 공통 껍데기 v3.2 (정식판) — 테마 · 전체화면 · 화면 탭 · 도움말 · 원리 카드 · 결과 저장 · 학번·이름 · 학습 리포트 연결 · 단축키 ═══════
    shell.js(v2) 전체 사본에 화면 탭·학번·이름·이어하기·초기화·리포트 연결을 더했다. 전역 이름은 그대로 SS.
    각 실험실은 SS.init({...})을 한 번 부른다. 채널 주소는 이 파일의 CHANNELS 한 곳에서만 정의한다. */
 const SS = (() => {
@@ -993,14 +1020,28 @@ const SS = (() => {
           keepHold = offer;
           student = { sid: withName ? sid : '', name: withName ? name : '', asked: true, keep: keep && withName && !!sid };
           store.set('student', student);
+          if (offer) { offerKept(sid, cb); return; }   // v3.2: 토스트로 띄우면 곧바로 뒤 토스트(결과 저장)·리포트 창에 덮였다 → 같은 창에서 고르게
           closeModal();
-          if (offer) toast('이 기기에 남긴 지난 기록이 있어요.', { action: '지난 기록 이어하기', onAction: () => restoreKept(sid) });
           cb && cb();
         };
         $('#sidOk').onclick = () => done(true);
         const nn = $('#noName'); if (nn) nn.onclick = () => done(false);
         ['#sidIn', '#nameIn'].forEach(s => $(s).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); done(true); } }));
         setTimeout(() => $('#sidIn').focus(), 30);
+      },
+    });
+  }
+
+  /* v3.2 지난 기록 이어하기 제안 — 학번 창을 닫지 않고 그 자리에서 고른다. 새로 시작하면 하려던 일(cb)을 잇는다 */
+  function offerKept(sid, cb) {
+    openModal('지난 기록이 있어요', `
+      <p class="help-p">학번 ${esc(sid)}(으)로 이 기기에 남긴 지난 기록이 있어요. 이어서 할까요? 이어서 하면 실험실을 그 기록으로 다시 불러와요.</p>
+      <div class="dialog-actions"><button class="btn" id="keepNew">새로 시작</button><button class="btn primary" id="keepGo">지난 기록 이어하기</button></div>`, {
+      narrow: true,
+      onOpen: () => {
+        $('#keepGo').onclick = () => { closeModal(); restoreKept(sid); };
+        $('#keepNew').onclick = () => { closeModal(); cb && cb(); };
+        setTimeout(() => $('#keepGo').focus(), 30);
       },
     });
   }
@@ -1288,6 +1329,7 @@ const SS = (() => {
       ctx.fillStyle = tok('--text-2'); ctx.font = `500 ${font(15 * k)}`;
       ctx.fillText(`${now.getFullYear()}-${p2(now.getMonth() + 1)}-${p2(now.getDate())} ${p2(now.getHours())}:${p2(now.getMinutes())}`, rx, ry); ry += 26 * k;
       ctx.fillText('© 송쌤과학 · @songsamscience', rx, ry);
+      if (CFG.version) { ry += 22 * k; ctx.fillStyle = tok('--text-3'); ctx.font = `500 ${font(13 * k)}`; ctx.fillText(`v${CFG.version}`, rx, ry); }   // v3.2 판 표기(지침 §4.1, 도움말과 같은 APP_VERSION)
       ctx.textAlign = 'left';
       const blob = await new Promise(ok => cv.toBlob(ok, 'image/png'));
       if (!blob) throw new Error('blob');
@@ -1526,6 +1568,252 @@ const Indicator = (() => {
     list: () => Object.keys(REG),
     version: '1.0',
   };
+})();
+
+/* ═══════ 송쌤과학 중2 가상실험실 공용 끌기 drag.js v1.0 (2026-12-12, 공통 껍데기 v3.2) — 전역 Drag ═══════
+   지침 v10.15 §3.1.8(드래그 대체)·§3.1.9(직접 조작)·§17.2 「직접 조작 세부」의 규칙을 한 곳에 모은다.
+   lab.json "common_js"에 "drag.js"를 넣는다(SS 다음에 실린다). 쓰는 법·API 표는 중2/_공통/README.md 「drag.js」.
+   - 포인터: 첫 손가락·왼쪽 단추만, pointerdown에서 setPointerCapture, up·cancel·lostpointercapture에서 정리
+   - 누르기/끌기: threshold(기본 5px) 전에 떼면 onTap, 넘으면 끌기
+   - 붙는 목적지: targets의 상자 안(+snapPad)이면 over. 끄는 동안 .drag-target·.drag-over 강조, 놓을 곳이 아니면 200ms 동안 제자리로
+   - 세로 목록(mode:'list'): touch-action:pan-y, 터치는 가로 움직임이나 길게 누르기(hold 250ms)로 끌기 시작, 세로로 쓸면 스크롤
+   - SVG: touchstart preventDefault(passive:false), 끄는 중 touchmove preventDefault
+   - 키보드: 목적지가 있으면 Enter/Space로 들기 → 화살표로 고르기 → Enter 놓기·Esc 취소, 없으면 화살표 = onNudge. 알림은 SS.announce
+   - 되돌리기: history(Drag.history)를 주면 끌기·놓기 한 번 = 한 단계
+   - 처음 한 번 안내: Drag.coach(el, '끌어서 …', {key})
+   끄는 동안 잡힌 요소를 innerHTML 등으로 다시 만들지 않는다(포인터 캡처가 끊김). 자리는 onMove/onDrop에서 속성·transform만 바꾼다. */
+const Drag = (() => {
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isSvg = e => typeof SVGElement !== 'undefined' && e instanceof SVGElement;
+  const say = m => { if (m && typeof SS !== 'undefined' && SS.announce) SS.announce(m); };
+  const tlabel = t => (t && (t.getAttribute('aria-label') || t.dataset.label || t.id)) || '놓을 곳';
+  let active = null, cssDone = false;
+
+  function css() {
+    if (cssDone) return; cssDone = true;
+    const s = document.createElement('style'); s.id = 'drag-css';
+    s.textContent = `
+.drag-src{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.drag-src.drag-list{touch-action:pan-y}
+.drag-src.dragging,.drag-src.dragging *{cursor:grabbing}
+.drag-src:focus{outline:none}
+.drag-src:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+svg .drag-src:focus-visible{filter:drop-shadow(0 0 1.5px var(--accent)) drop-shadow(0 0 1.5px var(--accent))}
+.drag-target:not(svg *){outline:2px dashed var(--accent);outline-offset:2px}
+svg .drag-target{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4;vector-effect:non-scaling-stroke}
+.drag-target.drag-over:not(svg *){outline-style:solid;background-color:color-mix(in srgb,var(--accent) 14%,transparent)}
+svg .drag-target.drag-over{stroke-dasharray:none;stroke-width:3}
+.drag-back{transition:translate var(--back,200ms) cubic-bezier(.2,.7,.3,1)}
+.drag-coach{position:fixed;z-index:70;max-width:min(260px,calc(100vw - 24px));padding:7px 11px;border-radius:var(--r-2);background:var(--text-1);color:var(--surface-1);font:600 13px/1.4 var(--font-ui);box-shadow:var(--shadow-2);pointer-events:none;opacity:0;translate:0 4px;transition:opacity .18s,translate .18s}
+.drag-coach.on{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.drag-back,.drag-coach{transition:none}}`;
+    document.head.appendChild(s);
+  }
+
+  /* 끌 수 있는 물체 하나. o: 아래 README 표 */
+  function make(el, o = {}) {
+    css();
+    const list = o.mode === 'list', TH = o.threshold ?? 5, HOLD = o.hold ?? 250, PAD = o.snapPad ?? 8, BACK = o.backMs ?? 200;
+    const label = o.label || el.getAttribute('aria-label') || '물체';
+    el.classList.add('drag-src'); if (list) el.classList.add('drag-list');
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+    if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+    if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', label);
+    let p = null, kp = null, backT = 0;
+    const svgRoot = () => o.svg || (isSvg(el) ? (el.ownerSVGElement || el) : null);
+    const pt = (cx, cy) => { const s = svgRoot(); if (!s || !SS.svgPoint) return { x: cx, y: cy }; const q = SS.svgPoint(s, cx, cy); return { x: q.x, y: q.y }; };
+    const targets = () => (typeof o.targets === 'function' ? o.targets() : o.targets ? [...document.querySelectorAll(o.targets)] : []).filter(Boolean);
+    const overAt = (cx, cy) => {
+      let best = null, bd = 1e9;
+      for (const t of targets()) {
+        const r = t.getBoundingClientRect(); if (!r.width && !r.height) continue;
+        if (cx < r.left - PAD || cx > r.right + PAD || cy < r.top - PAD || cy > r.bottom + PAD) continue;
+        const d = Math.hypot(cx - (r.left + r.right) / 2, cy - (r.top + r.bottom) / 2); if (d < bd) { bd = d; best = t; }
+      }
+      return best;
+    };
+    const mark = over => targets().forEach(t => { t.classList.add('drag-target'); t.classList.toggle('drag-over', t === over); });
+    const unmark = () => document.querySelectorAll('.drag-target').forEach(t => t.classList.remove('drag-target', 'drag-over'));
+    const info = (cx, cy, kind, over) => { const a = pt(cx, cy); return { el, kind, cx, cy, x: a.x, y: a.y, dx: p ? a.x - p.x0 : 0, dy: p ? a.y - p.y0 : 0, over: over || null, overId: over ? (over.dataset.drop || over.id || null) : null }; };
+    // 화면 이동량(px) → 부모 좌표 단위 (SVG는 부모의 화면 변환을 거꾸로)
+    const follow = (mx, my) => {
+      if (o.follow === false) return;
+      let ux = mx, uy = my;
+      if (p.inv) { ux = p.inv.a * mx + p.inv.c * my; uy = p.inv.b * mx + p.inv.d * my; }
+      el.style.translate = `${ux}px ${uy}px`;
+    };
+    const clearFollow = () => { el.classList.remove('drag-back'); el.style.translate = ''; };
+    function back(inf) {
+      if (o.follow === false) { o.onRevert && o.onRevert(inf); return; }
+      clearTimeout(backT);
+      if (REDUCED) { clearFollow(); o.onRevert && o.onRevert(inf); return; }
+      el.style.setProperty('--back', BACK + 'ms'); el.classList.add('drag-back');
+      requestAnimationFrame(() => { el.style.translate = '0px 0px'; });
+      backT = setTimeout(() => { clearFollow(); o.onRevert && o.onRevert(inf); }, BACK + 40);
+    }
+
+    function cleanup() {
+      if (!p) return;
+      clearTimeout(p.holdT);
+      try { if (el.hasPointerCapture && el.hasPointerCapture(p.id)) el.releasePointerCapture(p.id); } catch (e) { }
+      el.classList.remove('dragging'); unmark();
+      p = null; if (active === h) active = null;
+    }
+    function begin() {
+      if (!p || p.drag) return;
+      p.drag = true; clearTimeout(p.holdT);
+      clearTimeout(backT); clearFollow();
+      el.classList.add('dragging');
+      const par = el.parentNode;
+      p.inv = isSvg(el) && par && par.getScreenCTM && par.getScreenCTM() ? par.getScreenCTM().inverse() : null;
+      p.pre = o.history ? o.history.get() : undefined;
+      if (coachOff) coachOff();
+      mark(null);
+      o.onStart && o.onStart(info(p.lx, p.ly, p.kind, null));
+      update(p.lx, p.ly);
+    }
+    function update(cx, cy) {
+      p.over = overAt(cx, cy); mark(p.over);
+      follow(cx - p.cx0, cy - p.cy0);
+      o.onMove && o.onMove(info(cx, cy, p.kind, p.over));
+    }
+    function down(e) {
+      if (active || kp || (o.disabled && o.disabled()) || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      p = { id: e.pointerId, kind: e.pointerType || 'mouse', cx0: e.clientX, cy0: e.clientY, lx: e.clientX, ly: e.clientY, drag: false, over: null, holdT: 0 };
+      const a = pt(e.clientX, e.clientY); p.x0 = a.x; p.y0 = a.y;
+      active = h;
+      try { el.setPointerCapture(e.pointerId); } catch (err) { }
+      if (list && p.kind !== 'mouse') p.holdT = setTimeout(begin, HOLD);
+      o.onPress && o.onPress(info(e.clientX, e.clientY, p.kind, null));
+    }
+    function move(e) {
+      if (!p || e.pointerId !== p.id) return;
+      p.lx = e.clientX; p.ly = e.clientY;
+      if (!p.drag) {
+        const mx = e.clientX - p.cx0, my = e.clientY - p.cy0;
+        if (Math.hypot(mx, my) < TH) return;
+        if (list && p.kind !== 'mouse' && Math.abs(mx) < Math.abs(my)) { cleanup(); return; }   // 세로로 쓸면 스크롤에 맡김
+        begin();
+        return;
+      }
+      update(e.clientX, e.clientY);
+    }
+    function up(e) {
+      if (!p || e.pointerId !== p.id) return;
+      if (!p.drag) { const kind = p.kind; cleanup(); if (e.type === 'pointerup' && o.onTap) o.onTap(Object.assign(info(e.clientX, e.clientY, kind, null), { dx: 0, dy: 0 })); return; }
+      const ok = e.type === 'pointerup';
+      const over = ok ? overAt(e.clientX, e.clientY) : null;
+      const inf = info(e.clientX, e.clientY, p.kind, over), pre = p.pre;
+      const needT = targets().length > 0 && o.needTarget !== false;
+      const accept = ok && !(needT && !over) && (!o.onDrop || o.onDrop(inf) !== false);
+      cleanup();
+      if (accept) {
+        clearFollow();
+        if (o.history && pre !== undefined) o.history.push(pre);
+        say(o.describe ? o.describe(inf) : (over ? `${label}을(를) ${tlabel(over)}에 놓았어요` : ''));
+      } else {
+        back(inf);
+        if (ok) say(`놓을 수 없는 곳이라 ${label}이(가) 제자리로 돌아갔어요`);
+        o.onCancel && o.onCancel(inf);
+      }
+    }
+    function lost(e) { if (p && e.pointerId === p.id) up(Object.assign({}, { type: 'pointercancel', pointerId: e.pointerId, clientX: p.lx, clientY: p.ly })); }
+
+    function endKey() { kp = null; unmark(); }
+    function key(e) {
+      if (e.target !== el || e.altKey || e.ctrlKey || e.metaKey) return;
+      const k = e.key, ts = targets();
+      const stop = () => { e.preventDefault(); e.stopPropagation(); };
+      if (kp) {
+        if (/^Arrow/.test(k)) { stop(); kp.i = (kp.i + (k === 'ArrowRight' || k === 'ArrowDown' ? 1 : -1) + ts.length) % ts.length; mark(ts[kp.i]); say(`${tlabel(ts[kp.i])} (${kp.i + 1}/${ts.length}) — Enter로 놓기, Esc로 취소`); }
+        else if (k === 'Enter' || k === ' ') {
+          stop(); const t = ts[kp.i], pre = kp.pre; endKey();
+          const inf = { el, kind: 'key', cx: null, cy: null, x: null, y: null, dx: 0, dy: 0, over: t, overId: t ? (t.dataset.drop || t.id || null) : null };
+          if (!o.onDrop || o.onDrop(inf) !== false) { if (o.history && pre !== undefined) o.history.push(pre); say(o.describe ? o.describe(inf) : `${label}을(를) ${tlabel(t)}에 놓았어요`); }
+          else say(`${tlabel(t)}에는 놓을 수 없어요. 제자리에 두었어요`);
+        } else if (k === 'Escape' || k === 'Tab') { if (k === 'Escape') stop(); endKey(); say(`${label}을(를) 제자리에 두었어요`); }
+        return;
+      }
+      if ((k === 'Enter' || k === ' ') && ts.length && o.onDrop) {
+        stop(); kp = { i: 0, pre: o.history ? o.history.get() : undefined }; mark(ts[0]);
+        say(`${label}을(를) 들었어요. 화살표로 놓을 곳을 고르세요 — ${tlabel(ts[0])} (1/${ts.length}). Enter로 놓기, Esc로 취소`);
+        return;
+      }
+      if ((k === 'Enter' || k === ' ') && o.onTap) { stop(); o.onTap({ el, kind: 'key', dx: 0, dy: 0 }); return; }
+      if (/^Arrow/.test(k) && o.onNudge) {
+        stop();
+        const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k];
+        const pre = o.history ? o.history.get() : undefined;
+        if (o.onNudge({ el, kind: 'key', dx: d[0], dy: d[1], big: e.shiftKey }) !== false && o.history && pre !== undefined) o.history.push(pre);
+        if (o.describe) say(o.describe({ el, kind: 'key' }));
+      }
+    }
+    const ts0 = e => { if (e.touches.length === 1) e.preventDefault(); };
+    const tm = e => { if (p && (p.drag || !list)) e.preventDefault(); };
+    const blur = () => { if (kp) endKey(); };
+    el.addEventListener('pointerdown', down);
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+    el.addEventListener('lostpointercapture', lost);
+    el.addEventListener('keydown', key);
+    el.addEventListener('blur', blur);
+    el.addEventListener('touchmove', tm, { passive: false });
+    if (isSvg(el) && !list) el.addEventListener('touchstart', ts0, { passive: false });
+
+    const h = {
+      el,
+      get dragging() { return !!(p && p.drag); },
+      cancel() { if (p) { const inf = info(p.lx, p.ly, p.kind, null); const was = p.drag; cleanup(); if (was) back(inf); } if (kp) endKey(); },
+      destroy() {
+        h.cancel(); clearTimeout(backT); clearFollow();
+        ['pointerdown', down, 'pointermove', move, 'pointerup', up, 'pointercancel', up, 'lostpointercapture', lost, 'keydown', key, 'blur', blur].reduce((a, v, i, arr) => { if (i % 2 === 0) el.removeEventListener(v, arr[i + 1]); return a; }, 0);
+        el.removeEventListener('touchmove', tm); el.removeEventListener('touchstart', ts0);
+        el.classList.remove('drag-src', 'drag-list', 'dragging');
+      },
+    };
+    return h;
+  }
+
+  /* 되돌리기 쌓기: get()으로 상태를 떠 두고 undo()에서 set(상태) */
+  function history(o) {
+    const st = [], lim = o.limit || 30, ch = () => o.onChange && o.onChange(st.length);
+    return {
+      get: o.get,
+      push(s = o.get()) { st.push(s); if (st.length > lim) st.shift(); ch(); },
+      undo() { if (!st.length) return false; o.set(st.pop()); ch(); return true; },
+      clear() { st.length = 0; ch(); },
+      get size() { return st.length; },
+    };
+  }
+
+  /* 처음 한 번 안내 — 물체 옆 말풍선, 첫 조작(누르기·키)이나 ms 뒤 사라지고 다시 띄우지 않는다(localStorage) */
+  let coachOff = null;
+  function coach(el, text, c = {}) {
+    css();
+    const key = `ssv-coach-${(document.body && document.body.dataset.lab) || 'lab'}-${c.key || 'drag'}`;
+    try { if (localStorage.getItem(key)) return null; } catch (e) { }
+    const r0 = el.getBoundingClientRect(); if (!r0.width && !r0.height) return null;   // 안 보이면 다음 기회에
+    try { localStorage.setItem(key, '1'); } catch (e) { }
+    if (coachOff) coachOff();
+    const b = document.createElement('div'); b.className = 'drag-coach'; b.setAttribute('role', 'status'); b.textContent = text;
+    document.body.appendChild(b);
+    const r = el.getBoundingClientRect(), bw = b.offsetWidth, bh = b.offsetHeight;
+    let y = r.top - bh - 8; if (y < 64) y = r.bottom + 8;
+    b.style.left = Math.round(Math.min(Math.max(8, r.left + r.width / 2 - bw / 2), innerWidth - bw - 8)) + 'px';
+    b.style.top = Math.round(Math.min(y, innerHeight - bh - 8)) + 'px';
+    requestAnimationFrame(() => b.classList.add('on'));
+    const off = () => {
+      clearTimeout(t); ['pointerdown', 'keydown', 'wheel'].forEach(ev => removeEventListener(ev, off, true));
+      b.classList.remove('on'); setTimeout(() => b.remove(), 220); if (coachOff === off) coachOff = null;
+    };
+    const t = setTimeout(off, c.ms || 4000);
+    ['pointerdown', 'keydown', 'wheel'].forEach(ev => addEventListener(ev, off, true));
+    coachOff = off;
+    return { hide: off };
+  }
+
+  return { make, history, coach, get active() { return active; } };
 })();
 
 /* ═══════ 송쌤과학 중2 가상실험실 공통 부품 v3.0 — 탐구 질문 (전역 Quest, §9) ═══════
@@ -1780,7 +2068,7 @@ const Report = (() => {
   function open() {
     const s = SS.student(), recs = liveRecords(), hasAns = hasAnswers(), q = C.quest;
     openModal('학습 리포트', `
-      <p class="help-p">${s.sid ? `학번 ${esc(s.sid)} · 이름 ${esc(s.name)} <button class="linkbtn" id="rpChange">변경</button>` : '인쇄할 때 학번과 이름을 한 번 물어봐요.'}</p>
+      <p class="help-p">${s.sid ? `학번 ${esc(s.sid)} · 이름 ${esc(s.name)} <button class="linkbtn" id="rpChange">변경</button>` : '인쇄할 때 학번과 이름을 한 번 물어봐요. <button class="linkbtn" id="rpSet">지금 적기</button>'}</p>
       <fieldset class="opts"><legend>학습 리포트에 넣을 내용</legend>
         ${recs.map((r, i) => `<label class="check"><input type="checkbox" data-rp-rec="${i}" checked> ${r.label}</label>`).join('')}
         ${q ? `<label class="check"><input type="checkbox" id="opAns" ${hasAns ? 'checked' : 'disabled'}> 탐구 질문 답안${hasAns ? '' : ' (아직 쓴 답안이 없어요)'}</label>
@@ -1791,6 +2079,7 @@ const Report = (() => {
       <div class="dialog-actions"><button class="btn" id="wsPrint">${icon('record')}<span>빈 학습지 인쇄</span></button></div>`, {
       onOpen: () => {
         const ch = byId('rpChange'); if (ch) ch.onclick = askChange;
+        const st = byId('rpSet'); if (st) st.onclick = () => SS.askStudent('report', open, { force: true });   // v3.2: 기록이 없어도 학번을 먼저 적어 지난 기록을 이어할 수 있게
         byId('rpPrint').onclick = () => {
           const rec = [...document.querySelectorAll('[data-rp-rec]')].filter(b => b.checked).map(b => recs[+b.dataset.rpRec]);
           const oa = byId('opAns'), om = byId('opModel');
@@ -2128,32 +2417,23 @@ const Scenes = (() => {
     ro.observe(svg); apply();
     return { apply, stop: () => ro.disconnect(), pxu: () => svg.__pxu || 1.5 };
   }
-  /* 끌기: 포인터 캡처. SVG 안 요소는 touch-action이 듣지 않으므로 touchstart를 막는다(끌 물체에만) */
-  function bindDrag(node, svg, h) {
+  /* 끌기(v1.2): 중2 공용 drag.js — 포인터 캡처·첫 손가락·4~6px 문턱·SVG touchstart 막기·lostpointercapture 정리.
+     자리는 장면이 onMove에서 속성·transform으로만 그린다(follow:false, 잡힌 요소는 다시 만들지 않음). 제자리 복귀 0.2초도 장면이 그린다 */
+  const BACK_S = 0.2;
+  function dragOn(node, svg, o) {
     node.setAttribute('data-drag', '');
-    node.addEventListener('touchstart', e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
-    node.addEventListener('pointerdown', e => {
-      if (e.button) return;
-      e.preventDefault();
-      if (node.focus) node.focus({ preventScroll: true });
-      const p0 = SS.svgPoint(svg, e.clientX, e.clientY);
-      const ctx = h.start(p0, e); if (ctx === false) return;
-      let moved = false; const sx = e.clientX, sy = e.clientY;
-      try { node.setPointerCapture(e.pointerId); } catch (err) { }
-      const mv = ev => {
-        if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 4) return;
-        moved = true; if (h.move) h.move(SS.svgPoint(svg, ev.clientX, ev.clientY), ctx);
-      };
-      const up = ev => {
-        node.removeEventListener('pointermove', mv); node.removeEventListener('pointerup', up); node.removeEventListener('pointercancel', up);
-        if (h.end) h.end(ctx, moved, ev.type === 'pointercancel', SS.svgPoint(svg, ev.clientX, ev.clientY));
-      };
-      node.addEventListener('pointermove', mv); node.addEventListener('pointerup', up); node.addEventListener('pointercancel', up);
-    });
+    const h = Drag.make(node, Object.assign({ svg, follow: false, backMs: BACK_S * 1000 }, o));
+    node.addEventListener('pointerdown', e => { if (e.isPrimary && !(o.disabled && o.disabled()) && node.focus) node.focus({ preventScroll: true }); });
+    return h;
   }
+  /* 목적지 강조를 포인터가 아니라 물체 끝(스포이트 끝·향불 끝)으로 정할 때 */
+  function markOver(zones, z) { zones.forEach(t => t && t.classList.toggle('drag-over', t === z)); }
+  /* 되돌리기 한 단계: 바꾸기 전 상태를 떠 두었다가 바뀐 때만 쌓는다(누르기·단추용 — 끌기는 drag.js가 쌓음) */
+  function acted(hist, f) { const pre = hist ? hist.get() : null; const r = f(); if (r !== false && pre) hist.push(pre); return r; }
   function keyable(node, label, role, onKey) {
     node.setAttribute('tabindex', '0'); node.setAttribute('role', role || 'button'); node.setAttribute('aria-label', label);
-    if (onKey) node.addEventListener('keydown', e => { if (onKey(e) !== false && ['Enter', ' ', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Escape', 'Delete', 'Backspace', '+', '-', '=', '_'].includes(e.key)) { e.preventDefault(); e.stopPropagation(); } });
+    // 처리한 키는 drag.js 키보드(들기·고르기)로 넘기지 않는다 — 장면마다 쓰던 키보드 길을 그대로 둠
+    if (onKey) node.addEventListener('keydown', e => { if (onKey(e) !== false && ['Enter', ' ', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Escape', 'Delete', 'Backspace', '+', '-', '=', '_'].includes(e.key)) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); } });
     return node;
   }
   /* 터치 44px 하한 — 보이는 크기는 그대로, 투명 hit만 넓힌다(fitSvg 콜백에서 44/pxu) */
@@ -2358,11 +2638,19 @@ const Scenes = (() => {
     let view = o.view === 'tall' ? 'tall' : 'wide', mask = M.clampMask(o.mask), readOnly = !!o.readOnly;
     const clipId = o.clipId;
     const svg = mkSvg(host, 'sc-mask', '0 0 480 300', '잎 가리기 — 화분의 잎과 크게 그린 잎, 검은 종이 받침');
-    let V, defs, leafG, pBig, pPot, hitG, hitP, ring, hnd, hndHit, ghost, drag = null, hits = [];
+    let V, defs, leafG, pBig, pPot, hitG, hitP, ring, hnd, hndHit, ghost, ghostP, leafZone, trayZone, drag = null, gb = null, hits = [], drags = [];
     const fit = fitSvg(svg, pxu => { hits.forEach(f => f(pxu)); sizePaperHit(pxu); sizeHandleHit(pxu); });
     const toLeaf = p => [(p.x - V.leaf.x) / V.leaf.k, (p.y - V.leaf.y) / V.leaf.k];
     const emit = live => { if (o.onMask) o.onMask(mask ? Object.assign({}, mask) : null, !!live); };
     function nearLeaf(c) { const pad = 12 / V.leaf.k; return c[0] > -pad && c[0] < 60 + pad && c[1] > -15.5 - pad && c[1] < 15.5 + pad; }
+    /* 끄는 종이 그림자(잎 크기 그대로) — 받침에서 꺼낼 때, 붙인 종이를 받침으로 가져갈 때 */
+    function ghostAt(m, x, y, op, k) {
+      if (!ghostP.__d || ghostP.__d !== m.shape + m.size) { ghostP.setAttribute('d', M.maskPath(Object.assign({}, m, { x: 0, y: 0 }))); ghostP.__d = m.shape + m.size; }
+      ghost.setAttribute('transform', `translate(${r2(x)} ${r2(y)}) scale(${r2(k || V.leaf.k)})`);
+      ghost.setAttribute('opacity', op == null ? 1 : r2(op));
+      show(ghost, true);
+    }
+    const hideGhost = () => { show(ghost, false); gb = null; };
 
     function build() {
       V = MASK_VIEW[view]; hits = [];
@@ -2389,24 +2677,25 @@ const Scenes = (() => {
       leafG = el('g', { transform: `translate(${L.x} ${L.y}) scale(${L.k})`, class: 'big-leaf' }, svg);
       leafNode(leafG, defs, { petiole: 'long' });
       pBig = paperNode(leafG, defs, clipId);
+      /* 놓을 곳(끄는 동안만 테두리): 잎 위 · 받침 */
+      const lp = 12 / L.k;
+      leafZone = el('rect', { x: r2(-lp), y: r2(-15.5 - lp), width: r2(60 + 2 * lp), height: r2(31 + 2 * lp), rx: 3, class: 'drop-zone', 'aria-label': '잎 위', 'data-noexport': '' }, leafG);
       hitG = el('g', { class: 'obj paper-obj' }, leafG);
       hitP = el('path', { class: 'hit', 'stroke-width': 1 }, hitG);
       ring = el('path', { class: 'ring', 'stroke-width': 0.7 }, hitG);
-      keyable(hitG, '잎에 붙인 검은 종이 — 방향키로 옮기기, + − 크기, Delete 떼기', 'button', onPaperKey);
+      keyable(hitG, '잎에 붙인 검은 종이 — 끌어서 옮기기, 받침으로 끌면 떼기 · 방향키로 옮기기, + − 크기, Delete 떼기', 'button', onPaperKey);
       hnd = el('g', { class: 'obj handle', 'data-noexport': '' }, leafG);
       hndHit = el('circle', { r: 5, class: 'hit' }, hnd);
       el('circle', { r: 2.2, class: 'hnd-dot' }, hnd);
       el('path', { d: 'M-1.1 -1.1L1.1 1.1M-1.1 0.2V-1.1H0.2M1.1 -0.2V1.1H-0.2', class: 'hnd-arrow' }, hnd);
       el('circle', { r: 3.1, class: 'ring', 'stroke-width': 0.5 }, hnd);
-      keyable(hnd, '종이 크기 손잡이 — + − 또는 ←→로 크기 조절', 'slider', onHandleKey);
-      if (!readOnly) {
-        bindDrag(hitG, svg, { start: p => (mask ? { mode: 'move', off: [mask.x - toLeaf(p)[0], mask.y - toLeaf(p)[1]] } : false), move: onMove, end: onEnd });
-        bindDrag(hnd, svg, { start: () => (mask ? { mode: 'size' } : false), move: onMove, end: onEnd });
-      }
+      keyable(hnd, '종이 크기 손잡이 — 끌거나 + − 또는 ←→로 크기 조절', 'slider', onHandleKey);
       /* 종이 받침 */
       const T = V.tray, tr = el('g', { class: 'tray' }, svg);
       el('rect', { x: T.x, y: T.y, width: T.w, height: T.h, rx: 10, class: 'tray-bg' }, tr);
+      trayZone = el('rect', { x: T.x, y: T.y, width: T.w, height: T.h, rx: 10, class: 'drop-zone', 'aria-label': '검은 종이 받침(떼기)', 'data-noexport': '' }, tr);
       if (view === 'wide') txt(tr, T.x + 10, T.y + 15, 'lb-s', '검은 종이');
+      drags.forEach(d => d.destroy()); drags = [];
       ['band', 'circle', 'star'].forEach((sh, i) => {
         const cx = V.items[i], cy = T.y + T.h / 2 + 2, ig = el('g', { class: 'obj tray-item', 'data-shape': sh }, tr);
         hitRect(hits, el('rect', { x: cx - 26, y: T.y + 4, width: 52, height: T.h - 8, rx: 8, class: 'hit' }, ig), cx, T.y + T.h / 2, 52, T.h - 8);
@@ -2415,13 +2704,71 @@ const Scenes = (() => {
         el('path', { d, class: 'tray-paper', transform: sh === 'star' ? 'scale(.9)' : null }, s);
         txt(ig, cx + (view === 'wide' ? 20 : 0), cy + (view === 'wide' ? 4 : 24), view === 'wide' ? 'lb-s' : 'lb-s mid', SHAPE_NAME[sh]);
         el('rect', { x: cx - 26, y: T.y + 4, width: 52, height: T.h - 8, rx: 8, class: 'ring', 'stroke-width': 1.4 }, ig);
-        keyable(ig, `${SHAPE_NAME[sh]} 모양 검은 종이 — 끌어서 잎 위에 놓기(Enter로 바로 붙이기)`, 'button', e => { if (e.key === 'Enter' || e.key === ' ') placeDefault(sh); else return false; });
-        if (!readOnly) bindDrag(ig, svg, { start: p => ({ mode: 'new', shape: sh, p }), move: onMove, end: onEnd });
+        keyable(ig, `${SHAPE_NAME[sh]} 모양 검은 종이 — 끌어서 잎 위에 놓기(누르거나 Enter로 바로 붙이기)`, 'button', e => { if (e.key === 'Enter' || e.key === ' ') acted(o.history, () => placeDefault(sh)); else return false; });
+        if (!readOnly) drags.push(dragOn(ig, svg, {
+          label: `${SHAPE_NAME[sh]} 모양 검은 종이`, history: o.history,
+          targets: () => [leafZone],
+          onTap: () => acted(o.history, () => placeDefault(sh)),
+          onStart: () => { hideGhost(); drag = { mode: 'new', shape: sh, home: [cx, cy] }; },
+          onMove: i => ghostAt(newMask(sh), i.x, i.y, 0.85),
+          onDrop: i => {
+            const c = toLeaf(i), prev = mask && mask.shape === sh ? mask.size : M.MASK_LIM[sh].def;
+            drag = null; show(ghost, false);
+            mask = M.clampMask({ shape: sh, x: c[0], y: c[1], size: prev });
+            apply(); emit(false); if (o.onPlace) o.onPlace(mask);
+            return true;
+          },
+          onRevert: i => { const d0 = drag; drag = null; gb = { m: newMask(sh), from: [i.x, i.y], to: d0 ? d0.home : [cx, cy], t: 0 }; },
+          onCancel: i => { if (i.kind !== 'key' && o.onMiss) o.onMiss(); },
+          describe: () => (mask ? `${SHAPE_NAME[mask.shape]} 모양 검은 종이를 잎 위에 붙였어요` : ''),
+        }));
       });
+      if (!readOnly) {
+        /* 붙인 종이: 잎 위에서 옮기기(자리는 잎 안으로 묶음) · 받침 위에서 놓으면 떼기 */
+        drags.push(dragOn(hitG, svg, {
+          label: '잎에 붙인 검은 종이', history: o.history, needTarget: false,
+          targets: () => [trayZone],
+          disabled: () => readOnly || !mask,
+          onPress: i => { const c = toLeaf(i); drag = { mode: 'move', off: [mask.x - c[0], mask.y - c[1]], m0: Object.assign({}, mask) }; },
+          onMove: i => {
+            if (!drag || !mask) return;
+            if (i.over) {   // 받침 위: 종이를 들어 올린 모습(잎의 종이는 잠시 감춤)
+              if (!drag.out) { drag.out = true; pBig.set(null); pPot.set(null); show(hnd, false); }
+              ghostAt(mask, i.x, i.y, 0.85); return;
+            }
+            if (drag.out) { drag.out = false; show(ghost, false); apply(); }
+            const c = toLeaf(i);
+            mask = M.clampMask(Object.assign({}, mask, { x: c[0] + drag.off[0], y: c[1] + drag.off[1] }));
+            apply(); emit(true);
+          },
+          onDrop: i => {
+            const out = drag && drag.out; drag = null; show(ghost, false);
+            if (i.over || out) { mask = null; apply(); emit(false); return true; }
+            apply(); emit(false); return true;
+          },
+          onRevert: () => { drag = null; show(ghost, false); apply(); emit(false); },
+          describe: () => (mask ? `검은 종이를 옮겼어요` : '검은 종이를 잎에서 떼었어요'),
+        }));
+        drags.push(dragOn(hnd, svg, {
+          label: '종이 크기 손잡이', history: o.history, needTarget: false,
+          disabled: () => readOnly || !mask,
+          onMove: i => {
+            if (!mask) return;
+            const c = toLeaf(i);
+            const dist = mask.shape === 'band' ? 2 * Math.abs(c[0] - mask.x) : 2 * Math.hypot(c[0] - mask.x, c[1] - mask.y) / (mask.shape === 'star' ? 0.877 : 1);
+            mask = M.clampMask(Object.assign({}, mask, { size: dist })); apply(); emit(true);
+          },
+          onDrop: () => { emit(false); return true; },
+          onRevert: () => emit(false),
+          describe: () => (mask ? `종이 크기 ${Math.round(mask.size)} mm` : ''),
+        }));
+      }
       ghost = el('g', { class: 'ghost-paper', display: 'none' }, svg);
+      ghostP = el('path', { class: 'paper-fill ghost' }, ghost);
       apply();
       fit.apply();
     }
+    const newMask = sh => (mask && mask.shape === sh ? Object.assign({}, mask) : M.defaultMask(sh));
     /* 붙은 종이 hit: 작은 별이어도 44px 넘게(가장자리 투명 선을 굵게) */
     function sizePaperHit(pxu) {
       if (!mask || !hitP) return;
@@ -2457,37 +2804,12 @@ const Scenes = (() => {
       hnd.setAttribute('aria-valuenow', Math.round(mask.size));
       hnd.setAttribute('aria-valuetext', `${Math.round(mask.size)} mm`);
     }
-    function onMove(p, ctx) {
-      if (ctx.mode === 'new') {
-        const k = V.leaf.k, m = M.defaultMask(ctx.shape);
-        ghost.innerHTML = '';
-        show(ghost, true);
-        const gg = el('g', { transform: `translate(${r2(p.x - (ctx.shape === 'band' ? 30 : 30) * k)} ${r2(p.y)}) scale(${k})` }, ghost);
-        el('path', { d: M.maskPath(m), class: 'paper-fill ghost' }, gg);
-        return;
-      }
-      const c = toLeaf(p);
-      if (ctx.mode === 'move') mask = M.clampMask(Object.assign({}, mask, { x: c[0] + ctx.off[0], y: c[1] + ctx.off[1] }));
-      else if (ctx.mode === 'size') {
-        const dist = mask.shape === 'band' ? 2 * Math.abs(c[0] - mask.x) : 2 * Math.hypot(c[0] - mask.x, c[1] - mask.y) / (mask.shape === 'star' ? 0.877 : 1);
-        mask = M.clampMask(Object.assign({}, mask, { size: dist }));
-      }
-      apply(); emit(true);
-    }
-    function onEnd(ctx, moved, cancel, p) {
-      if (ctx.mode === 'new') {
-        show(ghost, false); ghost.innerHTML = '';
-        if (cancel) return;
-        if (!moved) { placeDefault(ctx.shape); return; }
-        const c = toLeaf(p);
-        if (nearLeaf(c)) {
-          const prev = mask && mask.shape === ctx.shape ? mask.size : M.MASK_LIM[ctx.shape].def;
-          mask = M.clampMask({ shape: ctx.shape, x: c[0], y: c[1], size: prev });
-          apply(); emit(false); if (o.onPlace) o.onPlace(mask);
-        } else if (o.onMiss) o.onMiss();
-        return;
-      }
-      emit(false);
+    /* 받침에서 꺼낸 종이를 잎 밖에 놓으면 0.2초에 받침 자리로 돌아감 */
+    function stepGhost(dt) {
+      if (!gb) return;
+      gb.t += dt; const u = ease(Math.min(1, gb.t / BACK_S));
+      ghostAt(gb.m, lerp(gb.from[0], gb.to[0], u), lerp(gb.from[1], gb.to[1], u), 0.85 * (1 - 0.6 * u), V.leaf.k * (1 - 0.55 * u));
+      if (gb.t >= BACK_S) hideGhost();
     }
     function onPaperKey(e) {
       if (!mask || readOnly) return false;
@@ -2495,7 +2817,8 @@ const Scenes = (() => {
       if (e.key === 'ArrowLeft') m.x -= st; else if (e.key === 'ArrowRight') m.x += st;
       else if (e.key === 'ArrowUp') m.y -= st; else if (e.key === 'ArrowDown') m.y += st;
       else if (e.key === '+' || e.key === '=') m.size += e.shiftKey ? 4 : 1; else if (e.key === '-' || e.key === '_') m.size -= e.shiftKey ? 4 : 1;
-      else if (e.key === 'Delete' || e.key === 'Backspace') { mask = null; apply(); emit(false); return; }
+      else if (e.key === 'Delete' || e.key === 'Backspace') { acted(o.history, () => { mask = null; apply(); emit(false); }); SS.announce('검은 종이를 잎에서 떼었어요'); return; }
+      else if (e.key === 'Enter' || e.key === ' ') { SS.announce('방향키로 옮기고, + − 로 크기를 바꾸고, Delete로 떼요'); return; }
       else return false;
       mask = M.clampMask(m); apply(); emit(false);
     }
@@ -2513,7 +2836,7 @@ const Scenes = (() => {
       set(s) { if ('mask' in s) { mask = M.clampMask(s.mask); apply(); } if ('readOnly' in s) { readOnly = !!s.readOnly; build(); } },
       setView(v) { v = v === 'tall' ? 'tall' : 'wide'; if (v !== view) { view = v; build(); } },
       state: () => ({ mask: mask && Object.assign({}, mask), view }),
-      step() { }, reset() { mask = null; apply(); }, destroy() { fit.stop(); svg.remove(); },
+      step: stepGhost, reset() { mask = null; hideGhost(); apply(); }, destroy() { fit.stop(); drags.forEach(d => d.destroy()); svg.remove(); },
       place: placeDefault, focusPaper: () => hitG && hitG.focus(),
     };
   }
@@ -2528,8 +2851,10 @@ const Scenes = (() => {
     let st = { hours: o.hours != null ? o.hours : 4, lit: !!o.lit, picked: !!o.picked, mask: M.clampMask(o.mask) };
     const clipId = o.clipId;
     const svg = mkSvg(host, 'sc-light', '0 0 480 300', '빛 쬐기 — 창가의 고추 모종 화분');
-    let V, defs, R = {}, anim = null, pickA = null, hits = [];
+    let V, defs, R = {}, anim = null, pickA = null, hits = [], drags = [], sunD = null, sunB = null, leafD = null, leafB = null;
     const fit = fitSvg(svg, pxu => hits.forEach(f => f(pxu)));
+    const SUN_H = [M.TIME.clock0 + 1, M.TIME.clock0 + 4];   // 놓는 자리: 1시간 뒤 · 4시간 뒤
+    const sunFree = () => !anim && !pickA && !st.picked && !leafD;
     const clockOf = t => { const h = M.TIME.clock0 + t, hh = Math.floor(h + 1e-6), mm = Math.round((h - hh) * 60); return `${hh}:${String(mm === 60 ? 0 : mm).padStart(2, '0')}`; };
     function sunPos(hour) {   // 창 안에서 해가 호를 따라
       const [x, y, w, h] = V.win, u = clamp((hour - 6) / 12, 0, 1);
@@ -2545,9 +2870,17 @@ const Scenes = (() => {
       const [wx, wy, ww, wh] = V.win, wg = el('g', { class: 'window' }, svg);
       el('rect', { x: wx - 4, y: wy - 4, width: ww + 8, height: wh + 8, rx: 3, class: 'win-frame' }, wg);
       el('rect', { x: wx, y: wy, width: ww, height: wh, class: 'win-sky' }, wg);
-      R.sun = el('circle', { r: view === 'wide' ? 16 : 11, class: 'sun' }, wg);
       el('path', { d: `M${wx + ww / 2} ${wy}V${wy + wh}M${wx} ${wy + wh / 2}H${wx + ww}`, class: 'win-bar' }, wg);
       el('rect', { x: wx - 7, y: wy + wh + 3, width: ww + 14, height: 5, rx: 1.5, class: 'win-sill' }, wg);
+      /* 해 길(10시 → 14시)과 놓는 자리 — 해를 끌면 시간이 흐른다 */
+      R.sunPath = el('g', { class: 'sun-path', 'data-noexport': '' }, wg);
+      const arc = []; for (let h = M.TIME.clock0; h <= SUN_H[1] + 1e-6; h += 0.25) { const [ax, ay] = sunPos(h); arc.push(`${arc.length ? 'L' : 'M'}${r2(ax)} ${r2(ay)}`); }
+      el('path', { d: arc.join(''), class: 'sun-arc' }, R.sunPath);
+      R.sunZones = SUN_H.map((h, i) => { const [zx, zy] = sunPos(h), zr = view === 'wide' ? 11 : 8; el('circle', { cx: r2(zx), cy: r2(zy), r: 2, class: 'sun-tick' }, R.sunPath); return el('circle', { cx: r2(zx), cy: r2(zy), r: zr, class: 'drop-zone', 'data-drop': String(i ? 4 : 1), 'aria-label': `${i ? 4 : 1}시간 뒤(${h}:00)` }, R.sunPath); });
+      R.sunG = el('g', { class: 'obj sun-obj' }, wg);
+      hitCircle(hits, el('circle', { r: view === 'wide' ? 18 : 13, class: 'hit' }, R.sunG), view === 'wide' ? 18 : 13);
+      R.sun = el('circle', { r: view === 'wide' ? 16 : 11, class: 'sun' }, R.sunG);
+      el('circle', { r: view === 'wide' ? 19 : 14, class: 'ring', 'stroke-width': 1.4 }, R.sunG);
       /* 시계 */
       const [cx, cy] = V.clock, cgp = el('g', { class: 'clock' }, svg);
       el('rect', { x: cx, y: cy, width: view === 'wide' ? 92 : 78, height: 26, rx: 7, class: 'clock-bg' }, cgp);
@@ -2582,14 +2915,15 @@ const Scenes = (() => {
         hitCircle(hits, el('circle', { cx: r2(cx2), cy: r2(cy2), r: r2(xf.len * 0.42), class: 'hit' }, rg), xf.len * 0.42);
         el('circle', { cx: r2(cx2), cy: r2(cy2), r: r2(xf.len * 0.36), class: 'pick-o' }, rg);
         el('circle', { cx: r2(cx2), cy: r2(cy2), r: r2(xf.len * 0.42), class: 'ring', 'stroke-width': 1.4 }, rg);
-        keyable(rg, `${name} 따기 — 두 잎을 함께 따서 접시에 놓아요`, 'button', e => { if (e.key === 'Enter' || e.key === ' ') { if (o.onPickRequest) o.onPickRequest(); } else return false; });
-        rg.addEventListener('click', () => { if (o.onPickRequest) o.onPickRequest(); });
+        keyable(rg, `${name} — 끌어서 접시에 놓거나 눌러서 두 잎을 함께 따요`, 'button', e => { if (e.key === 'Enter' || e.key === ' ') acted(o.history, pickReq); else return false; });
+        R['ring_' + key] = rg;
       });
       /* 접시 + 딴 잎 두 장 + 뗀 종이 */
       const D = V.dish, dg = el('g', { class: 'plate' }, svg);
       el('ellipse', { cx: D.cx + 2, cy: D.cy + 3, rx: D.rx, ry: D.ry, class: 'plate-shadow' }, dg);
       el('ellipse', { cx: D.cx, cy: D.cy, rx: D.rx, ry: D.ry, class: 'plate-rim' }, dg);
       el('ellipse', { cx: D.cx, cy: D.cy + 1.5, rx: D.rx * 0.8, ry: D.ry * 0.72, class: 'plate-in' }, dg);
+      R.dishZone = el('ellipse', { cx: D.cx, cy: D.cy, rx: D.rx + 2, ry: D.ry + 2, class: 'drop-zone', 'aria-label': '접시', 'data-noexport': '' }, dg);
       R.dishLeaves = el('g', {}, svg);
       R.dishPos = {
         covered: { x: D.cx - D.k * (60 - M.PETIOLE.long) / 2, y: D.cy - D.ry * 0.36 },
@@ -2601,6 +2935,9 @@ const Scenes = (() => {
         leafNode(lg, defs, { petiole: key === 'covered' ? 'long' : 'short' });
         R.leaves[key] = lg;
       });
+      /* 끄는 잎(딸 잎을 접시로 가져갈 때 손에 든 모습) */
+      R.carry = {};
+      ['covered', 'open'].forEach(key => { const g = el('g', { class: 'carry-leaf', display: 'none' }, svg); leafNode(g, defs, { petiole: key === 'covered' ? 'long' : 'short' }); R.carry[key] = g; });
       R.sidePaper = el('g', { class: 'side-paper' }, svg);
       const spg = el('g', { transform: `translate(${V.paperAt[0]} ${V.paperAt[1]}) scale(0.75 0.34)` }, R.sidePaper);
       el('rect', { x: -40, y: -40, width: 140, height: 80, class: 'paper-fill', 'clip-path': `url(#${clipId})`, transform: 'translate(-30 0)' }, spg);
@@ -2612,8 +2949,55 @@ const Scenes = (() => {
         txt2(R.labs, 10, V.lab[0], 'lb', ['잎자루 길게 ·', '가렸던 잎']);
         txt2(R.labs, 10, V.lab[1], 'lb', ['잎자루 짧게 ·', '가리지 않은 잎']);
       }
+      drags.forEach(d => d.destroy()); drags = [];
+      /* 해 끌기 → 빛 쬔 시간(1·4시간). 놓으면 그만큼 빛을 쬔 상태 */
+      drags.push(dragOn(R.sunG, svg, {
+        label: '창밖의 해 — 끌어서 시간 보내기', history: o.history, needTarget: false,
+        targets: () => R.sunZones,
+        disabled: () => !sunFree(),
+        onPress: i => { sunB = null; const h0 = st.lit ? M.TIME.clock0 + st.hours : M.TIME.clock0; sunD = { h: h0, h0, cx: i.cx }; },
+        onStart: () => apply(),
+        onTap: () => { sunD = null; apply(); },
+        onMove: i => { if (!sunD) return; sunD.h = hourAt(sunD, i.cx); markOver(R.sunZones, nearSun(sunD.h) ? R.sunZones[nearSun(sunD.h) === 4 ? 1 : 0] : null); apply(); },
+        onDrop: i => {
+          const h = i.kind === 'key' ? +i.overId : (sunD ? nearSun(sunD.h) : 0);
+          if (!h || !sunFree()) return false;
+          sunD = null; if (o.onSun) o.onSun(h); else lightNow(h); return true;
+        },
+        onRevert: () => { if (sunD) { sunB = { from: sunD.h, to: sunD.h0, t: 0 }; } sunD = null; apply(); },
+        describe: () => `해를 옮겨 ${st.hours}시간 동안 빛을 쬐었어요`,
+      }));
+      /* 딸 잎 끌기 → 접시(누르기도 됨). 두 잎을 함께 딴다 */
+      ['covered', 'open'].forEach(key => drags.push(dragOn(R['ring_' + key], svg, {
+        label: key === 'covered' ? '가렸던 잎' : '가리지 않은 잎', history: o.history,
+        targets: () => [R.dishZone],
+        disabled: () => !st.lit || st.picked || !!pickA || !!anim || !!sunD,
+        onTap: () => acted(o.history, pickReq),
+        onStart: () => { leafB = null; leafD = { key, dx: 0, dy: 0 }; drawCarry(); },
+        onMove: i => { if (!leafD) return; leafD.dx = i.dx; leafD.dy = i.dy; drawCarry(); },
+        onDrop: () => { leafD = null; drawCarry(); return pickReq() !== false; },
+        onRevert: () => { if (leafD) leafB = { key: leafD.key, dx0: leafD.dx, dy0: leafD.dy, dx: leafD.dx, dy: leafD.dy, t: 0 }; leafD = null; drawCarry(); },
+        describe: () => '두 잎을 따서 접시에 놓았어요',
+      })));
       apply(); fit.apply();
     }
+    /* 손가락 가로 이동(px) → 시각(10시~14시). 창이 작아도 한 시간에 22px 넘게 움직여야 하도록(세로 구도에서 살짝 닿아도 1시간이 되지 않게) */
+    function hourAt(d, cx) {
+      const pxH = Math.max(22, (sunPos(M.TIME.clock0 + 1)[0] - sunPos(M.TIME.clock0)[0]) * fit.pxu());
+      return clamp(d.h0 + (cx - d.cx) / pxH, M.TIME.clock0, SUN_H[1]);
+    }
+    const pickReq = () => (o.onPickRequest ? o.onPickRequest() : pick());
+    const nearSun = h => (h < M.TIME.clock0 + 0.5 ? 0 : h < (SUN_H[0] + SUN_H[1]) / 2 ? 1 : 4);
+    function drawCarry() {
+      ['covered', 'open'].forEach(k => {
+        const c = leafD && leafD.key === k ? leafD : leafB && leafB.key === k ? leafB : null;
+        show(R.carry[k], !!c);
+        if (!c) return;
+        const a = R.xf[k];
+        R.carry[k].setAttribute('transform', xfStr(a.x + c.dx, a.y + c.dy, a.a, a.k, a.k));
+      });
+    }
+    function lightNow(h) { anim = null; pickA = null; st.hours = h; st.lit = true; st.picked = false; apply(); if (o.onLit) o.onLit(h); }
     function leafXf(key, u) {   // u 0 = 화분 · 1 = 접시
       const a = R.xf[key], b = R.dishPos[key], D = V.dish, e = easeIO(u);
       const da = ((0 - a.a + 540) % 360) - 180;
@@ -2621,16 +3005,20 @@ const Scenes = (() => {
     }
     function apply() {
       const tNow = anim ? anim.t : (st.lit ? (M.TIME.light[st.hours] || 0) : 0);
-      const hourNow = anim ? M.TIME.clock0 + (st.hours ? st.hours * clamp(anim.t / anim.T, 0, 1) : 0) : M.TIME.clock0 + (st.lit ? st.hours : 0);
+      const sunH = sunD ? sunD.h : sunB ? lerp(sunB.from, sunB.to, ease(Math.min(1, sunB.t / BACK_S))) : null;
+      const hourNow = sunH != null ? sunH : anim ? M.TIME.clock0 + (st.hours ? st.hours * clamp(anim.t / anim.T, 0, 1) : 0) : M.TIME.clock0 + (st.lit ? st.hours : 0);
       R.clock.textContent = clockOf(hourNow - M.TIME.clock0);
-      const [sx, sy] = sunPos(hourNow); R.sun.setAttribute('cx', r2(sx)); R.sun.setAttribute('cy', r2(sy));
-      R.beam.setAttribute('opacity', anim && st.hours > 0 ? r2(0.85 * Math.min(1, anim.t * 3, (anim.T - anim.t) * 3)) : 0);
-      const dark = st.hours === 0 && (anim || st.lit) ? 1 : 0;   // 0시간은 끝 상태도 어둠상자 안(햇빛 다발 없음, 해 그대로)
+      const [sx, sy] = sunPos(hourNow); R.sunG.setAttribute('transform', `translate(${r2(sx)} ${r2(sy)})`);
+      R.beam.setAttribute('opacity', sunD && sunD.h > M.TIME.clock0 + 0.1 ? 0.6 : anim && st.hours > 0 ? r2(0.85 * Math.min(1, anim.t * 3, (anim.T - anim.t) * 3)) : 0);
+      const dark = !sunD && st.hours === 0 && (anim || st.lit) ? 1 : 0;   // 0시간은 끝 상태도 어둠상자 안(햇빛 다발 없음, 해 그대로)
+      show(R.sunPath, sunFree() || !!sunD);
+      R.sunG.classList.toggle('free', sunFree());
+      R.sunG.setAttribute('aria-disabled', String(!sunFree())); R.sunG.setAttribute('tabindex', sunFree() ? '0' : '-1');
       R.dark.setAttribute('opacity', dark);
       R.potPaper.set(st.picked || pickA ? null : st.mask);
       const holes = st.picked || pickA;
       if (holes) R.potG.setAttribute('mask', `url(#${R.holeId})`); else R.potG.removeAttribute('mask');
-      show(R.rings, st.lit && !st.picked && !anim && !pickA);
+      show(R.rings, st.lit && !st.picked && !anim && !pickA && !sunD);
       show(R.dishLeaves, st.picked || !!pickA);
       ['covered', 'open'].forEach(k => R.leaves[k].setAttribute('transform', leafXf(k, pickA ? pickA.t / M.TIME.pick : 1)));
       show(R.sidePaper, st.picked && !pickA && !!st.mask);
@@ -2651,16 +3039,18 @@ const Scenes = (() => {
       pickA = { t: 0 }; apply(); return true;
     }
     function step(dt) {
+      if (sunB) { sunB.t += dt; if (sunB.t >= BACK_S) sunB = null; apply(); }
+      if (leafB) { leafB.t += dt; const u = 1 - ease(Math.min(1, leafB.t / BACK_S)); leafB.dx = leafB.dx0 * u; leafB.dy = leafB.dy0 * u; if (leafB.t >= BACK_S) leafB = null; drawCarry(); }
       if (anim) { anim.t += dt; if (anim.t >= anim.T) finish(); else apply(); }
       if (pickA) { pickA.t += dt; if (pickA.t >= M.TIME.pick) { pickA = null; st.picked = true; apply(); if (o.onPicked) o.onPicked(); } else apply(); }
     }
     build();
     return {
       svg,
-      set(s) { if ('mask' in s) st.mask = M.clampMask(s.mask); ['hours', 'lit', 'picked'].forEach(k => { if (k in s) st[k] = s[k]; }); if (!st.lit) st.picked = false; anim = null; pickA = null; apply(); },
+      set(s) { if ('mask' in s) st.mask = M.clampMask(s.mask); ['hours', 'lit', 'picked'].forEach(k => { if (k in s) st[k] = s[k]; }); if (!st.lit) st.picked = false; anim = null; pickA = null; sunB = null; leafB = null; drawCarry(); apply(); },
       setView(v) { v = v === 'tall' ? 'tall' : 'wide'; if (v !== view) { view = v; build(); } },
       state: () => ({ hours: st.hours, lit: st.lit, picked: st.picked, playing: !!anim, picking: !!pickA }),
-      play, skip: finish, pick, step, reset() { anim = null; pickA = null; st.lit = false; st.picked = false; apply(); }, destroy() { fit.stop(); svg.remove(); },
+      play, skip: finish, pick, step, lightNow, reset() { anim = null; pickA = null; st.lit = false; st.picked = false; apply(); }, destroy() { fit.stop(); drags.forEach(d => d.destroy()); svg.remove(); },
       get busy() { return !!(anim || pickA); },
     };
   }
@@ -2676,7 +3066,7 @@ const Scenes = (() => {
     const B0 = { big: 'bench', eth: 'bench', heaterOn: false, temp: M.BATH.T0, b: 0, t: 0, fast: false, seen: false, rinsed: false, directHeatTries: 0 };
     let st = Object.assign({}, B0, o.bath || {});
     const svg = mkSvg(host, 'sc-bath', '0 0 480 300', '물중탕 — 가열 장치, 물이 든 큰 비커, 에탄올이 든 작은 비커');
-    let V, defs, R = {}, water = st.eth === 'big' ? M.BATH.big.water1 : M.BATH.big.water0, drag = null, carry = null, rinseA = null, bubbles = [], bubT = 0, clockT = 0, hits = [];
+    let V, defs, R = {}, water = st.eth === 'big' ? M.BATH.big.water1 : M.BATH.big.water0, drag = null, carry = null, rinseA = null, rinseD = null, bubbles = [], bubT = 0, clockT = 0, hits = [], drags = [];
     const fit = fitSvg(svg, pxu => { hits.forEach(f => f(pxu)); layoutHud(pxu); });
     const sBig = M.BATH.big.scale, sSm = M.BATH.small.scale;
     const T = () => (st.fast ? M.BATH.FAST_S : M.BATH.BLEACH_S);
@@ -2783,8 +3173,37 @@ const Scenes = (() => {
       hitRect(hits, el('rect', { x: -28, y: -72, width: 56, height: 74, rx: 6, class: 'hit' }, R.ethHit), 0, -35, 56, 74);
       el('rect', { x: -27, y: -71, width: 54, height: 72, rx: 6, class: 'ring', 'stroke-width': 1.4 }, R.ethHit);
       keyable(R.ethHit, '에탄올과 잎이 든 작은 비커 — Enter로 들고 ←→로 자리를 고른 뒤 Enter로 놓기', 'button', e => onCarryKey(e, 'eth'));
-      bindDrag(R.bigHit, svg, { start: p => startDrag('big', p), move: moveDrag, end: endDrag });
-      bindDrag(R.ethHit, svg, { start: p => startDrag('eth', p), move: moveDrag, end: endDrag });
+      /* 탈색한 잎 두 장(핀셋으로 집기) → 물 접시에 놓으면 헹구기. 누르기도 됨 */
+      R.rinseHit = el('g', { class: 'obj rinse-obj' }, R.hits);
+      hitRect(hits, el('rect', { x: -22, y: -4, width: 44, height: 32, rx: 6, class: 'hit' }, R.rinseHit), 0, 12, 44, 32);
+      el('rect', { x: -21, y: -3, width: 42, height: 30, rx: 6, class: 'ring', 'stroke-width': 1.4 }, R.rinseHit);
+      const [wdx2, wdy2] = V.dish;
+      R.dishZone = el('rect', { x: wdx2 - 36, y: wdy2 - 36, width: 72, height: 38, rx: 6, class: 'drop-zone', 'aria-label': '물 접시', 'data-noexport': '' }, svg);
+      drags.forEach(d => d.destroy()); drags = [];
+      ['big', 'eth'].forEach(who => drags.push(dragOn(who === 'big' ? R.bigHit : R.ethHit, svg, {
+        label: who === 'big' ? '물이 든 큰 비커' : '에탄올 비커', history: o.history, needTarget: false,
+        disabled: () => { if (st.rinsed || rinseA || R.bounce || rinseD) return true; if (st.heaterOn) { warn('hot'); return true; } return false; },
+        onPress: i => { const [x, y] = who === 'big' ? bigPos() : ethPos(); drag = { who, off: [x - i.x, y - i.y], pos: [x, y], press: true }; },
+        onStart: () => { if (drag) { drag.press = false; hint(who); apply(); } },
+        onMove: i => { if (!drag) return; drag.pos = [i.x + drag.off[0], i.y + drag.off[1]]; apply(); },
+        onTap: () => { drag = null; apply(); },
+        onDrop: () => { if (!drag) return false; const d = drag, w = where(d.who, d.pos); hint(null); if (!w || w === 'direct') { d.res = w; return false; } drag = null; place(d.who, w); return true; },
+        onRevert: () => { const d = drag; hint(null); if (d) { drag = null; bounce(d.who, d.pos); if (d.res === 'direct') { st.directHeatTries++; d.direct = true; } R.lastBack = d; } apply(); },
+        onCancel: () => { const d = R.lastBack; R.lastBack = null; if (d && d.direct) { warn('direct'); emit('direct'); } },
+        describe: () => (who === 'big' ? (st.big === 'plate' ? '큰 비커를 가열 장치 위에 올렸어요' : '큰 비커를 실험대에 내려놓았어요') : (st.eth === 'big' ? '에탄올 비커를 큰 비커의 물속에 넣었어요' : '에탄올 비커를 실험대에 놓았어요')),
+      })));
+      drags.push(dragOn(R.rinseHit, svg, {
+        label: '탈색한 잎 두 장', history: o.history,
+        targets: () => [R.dishZone],
+        disabled: () => st.b < 1 || st.rinsed || !!rinseA || !!R.rinseBack,
+        onTap: () => rinse(),
+        onPress: i => { const [ex, ey] = ethPos(), a = [ex, ey - (BK.by - BK.inB) * sSm - M.BATH.small.ethanol - 4]; rinseD = { off: [a[0] - i.x, a[1] - i.y], from: a, pos: a, press: true }; },
+        onStart: () => { if (rinseD) { rinseD.press = false; apply(); drawRinse(rinseD.pos); } },
+        onMove: i => { if (!rinseD) return; rinseD.pos = [i.x + rinseD.off[0], i.y + rinseD.off[1]]; drawRinse(rinseD.pos); },
+        onDrop: () => { rinseD = null; if (st.b < 1 || st.rinsed || rinseA) return false; st.heaterOn = false; rinseA = { t: M.BATH.RINSE_S * 0.35 }; if (reduced()) { rinseA = null; st.rinsed = true; emit('rinsed'); } apply(); return true; },
+        onRevert: () => { if (rinseD) R.rinseBack = { from: rinseD.pos, to: rinseD.from, t: 0 }; rinseD = null; apply(); },
+        describe: () => '탈색한 잎을 물에 헹궈 페트리 접시에 놓아요',
+      }));
       R.dropHint = el('g', { class: 'drop-hint', display: 'none' }, svg);
       apply(); fit.apply();
     }
@@ -2865,7 +3284,7 @@ const Scenes = (() => {
       R.ethGlow.style.fill = SUB.ethanolGreen;
       R.ethGlow.setAttribute('opacity', r2(0.55 * Math.sin(Math.PI * clamp(st.b, 0, 1))));
       const lab = R.eth.querySelector('.eth-lab'); lab.setAttribute('x', r2(ex)); lab.setAttribute('y', r2(syb - ed - 4)); show(lab, st.eth !== 'big' || !!(drag && drag.who === 'eth'));
-      const showLeaves = !st.rinsed && !rinseA;
+      const showLeaves = !st.rinsed && !rinseA && !(rinseD && !rinseD.press) && !R.rinseBack;
       show(R.ethLeaves, showLeaves);
       R.ethL.forEach((n, i) => {
         n.wrap.setAttribute('transform', `translate(${r2(ex + (i ? 9 : -9))} ${r2(syb - ed + (i ? 4 : 1))}) rotate(${i ? 84 : 96}) scale(0.45)`);
@@ -2873,6 +3292,8 @@ const Scenes = (() => {
       });
       R.ethHit.setAttribute('transform', `translate(${r2(ex)} ${r2(ey)})`);
       show(R.ethHit, !st.rinsed);
+      R.rinseHit.setAttribute('transform', `translate(${r2(ex)} ${r2(syb - ed)})`);
+      show(R.rinseHit, st.b >= 1 && !st.rinsed && !rinseA && !R.rinseBack);
       R.ethHit.classList.toggle('no-pe', st.eth === 'big' && !(drag && drag.who === 'eth'));   // 큰 비커 속이면 큰 비커째 끈다(키보드로는 꺼낼 수 있음)
       /* 계기 · 다이얼 */
       R.gT.textContent = `${Math.round(st.temp)} ℃`;
@@ -2886,50 +3307,39 @@ const Scenes = (() => {
       show(R.wdish, st.b >= 1);
       show(R.inset, st.rinsed);
       if (R.gauge) show(R.gauge, !(view === 'tall' && st.rinsed));
-      show(R.rinseG, !!rinseA);
+      show(R.rinseG, !!rinseA || !!(rinseD && !rinseD.press) || !!R.rinseBack);
     }
-    /* ── 끌기 ── */
-    function startDrag(who, p) {
-      if (st.rinsed || rinseA) return false;
-      if (st.heaterOn) { warn('hot'); return false; }
-      const [x, y] = who === 'big' ? bigPos() : ethPos();
-      drag = { who, off: [x - p.x, y - p.y], pos: [x, y] };
-      hint(who); apply();
-      return drag;
+    function drawRinse(p) {
+      R.rinseL.forEach((n, i) => n.wrap.setAttribute('transform', `translate(${r2(p[0] + (i ? 5 : -5))} ${r2(p[1])}) rotate(${i ? 84 : 96}) scale(0.4)`));
+      R.tweez.setAttribute('transform', `translate(${r2(p[0])} ${r2(p[1] - 2)})`);
     }
-    function moveDrag(p) { if (!drag) return; drag.pos = [p.x + drag.off[0], p.y + drag.off[1]]; apply(); }
-    function endDrag(ctx, moved, cancel) {
-      if (!drag) return;
-      const d = drag; drag = null; hint(null);
-      if (cancel || !moved) { apply(); return; }
-      resolve(d.who, d.pos);
-    }
-    function resolve(who, pos) {
+    /* ── 끌기: 놓은 자리 → 가열 장치 위 · 큰 비커 속 · 실험대(제자리). 그 밖은 null(제자리로), 에탄올을 가열 장치에 바로 놓으면 'direct' ── */
+    function where(who, pos) {
       const G = R.g, [x, y] = pos;
       if (who === 'big') {
-        const onPlate = Math.hypot(x - G.plate[0], y - G.plate[1]) < 62;
-        place('big', onPlate ? 'plate' : 'bench');
-      } else {
-        const [bx, by] = bigPos();
-        const inBig = Math.abs(x - bx) < 46 && y > by - 120 && y < by + 24;
-        const nearPlate = Math.abs(x - G.plate[0]) < 70 && y > G.plate[1] - 50 && y < G.plate[1] + 40;
-        if (inBig) place('eth', 'big');
-        else if (nearPlate && st.big !== 'plate') { st.directHeatTries++; bounce('eth', pos); warn('direct'); emit('direct'); }
-        else place('eth', 'bench');
+        if (Math.hypot(x - G.plate[0], y - G.plate[1]) < 62) return 'plate';
+        if (st.big === 'plate' && Math.abs(x - V.big[0]) < 70 && Math.abs(y - V.big[1]) < 70) return 'bench';
+        return null;
       }
+      const [bx, by] = bigPos();
+      if (Math.abs(x - bx) < 46 && y > by - 120 && y < by + 24) return 'big';
+      if (Math.abs(x - G.plate[0]) < 70 && y > G.plate[1] - 50 && y < G.plate[1] + 40 && st.big !== 'plate') return 'direct';
+      if (Math.abs(x - V.eth[0]) < 50 && Math.abs(y - V.eth[1]) < 60) return 'bench';
+      return null;
     }
     function place(who, where) {
       const was = st[who]; st[who] = where;
       if (who === 'eth' && where !== was) { water = water; }
       apply(); emit(who + ':' + where);
     }
-    /* 직접 가열 시도: 제자리로 0.3초에 돌아감 */
+    /* 놓을 수 없는 곳·직접 가열 시도: 제자리로 0.2초에 돌아감 */
     function bounce(who, from) { R.bounce = { who, from, t: 0 }; }
+    /* 놓을 곳 강조(끄는 동안만): 큰 비커 → 가열 장치(올라가 있으면 실험대 제자리) · 에탄올 비커 → 큰 비커 속 */
     function hint(who) {
       R.dropHint.innerHTML = ''; show(R.dropHint, !!who);
       if (!who) return;
       const G = R.g, ring = (x, y, rx, ry) => el('ellipse', { cx: r2(x), cy: r2(y), rx, ry, class: 'drop-ring' }, R.dropHint);
-      if (who === 'big' && st.big !== 'plate') ring(G.plate[0], G.plate[1] - 2, 58, 9);
+      if (who === 'big') { if (st.big !== 'plate') ring(G.plate[0], G.plate[1] - 2, 58, 9); else ring(V.big[0], V.big[1] - 2, 46, 8); }
       if (who === 'eth' && st.eth !== 'big') { const [bx, by] = bigPos(); ring(bx, by - 60, 40, 60); }
     }
     /* ── 키보드: Enter 들기 → ←→ 자리 고르기 → Enter 놓기 · Esc 취소 ── */
@@ -3006,10 +3416,16 @@ const Scenes = (() => {
       } else if (R.ethBub.firstChild) R.ethBub.innerHTML = '';
       /* 직접 가열 → 제자리로 */
       if (R.bounce) {
-        R.bounce.t += dt; const u = ease(R.bounce.t / 0.3), home = ethPos();
-        drag = { who: 'eth', pos: [lerp(R.bounce.from[0], home[0], u), lerp(R.bounce.from[1], home[1], u)] };
-        if (R.bounce.t >= 0.3) { R.bounce = null; drag = null; }
+        R.bounce.t += dt; const w = R.bounce.who, u = ease(Math.min(1, R.bounce.t / BACK_S));
+        drag = null; const home = w === 'big' ? bigPos() : ethPos();
+        drag = { who: w, pos: [lerp(R.bounce.from[0], home[0], u), lerp(R.bounce.from[1], home[1], u)] };
+        if (R.bounce.t >= BACK_S) { R.bounce = null; drag = null; }
         ch = true;
+      }
+      if (R.rinseBack) {
+        const b = R.rinseBack; b.t += dt; const u = ease(Math.min(1, b.t / BACK_S));
+        drawRinse([lerp(b.from[0], b.to[0], u), lerp(b.from[1], b.to[1], u)]);
+        if (b.t >= BACK_S) { R.rinseBack = null; apply(); }
       }
       /* 헹구기: 작은 비커 → 물 접시(담그기) → 페트리 접시 */
       if (rinseA) {
@@ -3033,15 +3449,15 @@ const Scenes = (() => {
     build();
     return {
       svg,
-      set(s) { if (s.bath) { st = Object.assign({}, B0, s.bath); water = st.eth === 'big' ? M.BATH.big.water1 : M.BATH.big.water0; drag = null; carry = null; rinseA = null; R.bounce = null; bubbles = []; apply(); } },
+      set(s) { if (s.bath) { st = Object.assign({}, B0, s.bath); water = st.eth === 'big' ? M.BATH.big.water1 : M.BATH.big.water0; drag = null; carry = null; rinseA = null; rinseD = null; R.bounce = null; R.rinseBack = null; bubbles = []; apply(); } },
       setView(v) { v = v === 'tall' ? 'tall' : 'wide'; if (v !== view) { view = v; build(); } },
       state: () => Object.assign({}, st, { state: stateName(), water: +water.toFixed(1), rinsing: !!rinseA }),
       place(who, where) { if (st.heaterOn) { warn('hot'); return false; } if (who === 'eth' && where === 'plate') { if (st.big === 'plate') { place('eth', 'big'); return true; } st.directHeatTries++; bounce('eth', V.eth); warn('direct'); emit('direct'); return false; } place(who, where); return true; },
       toggleHeat, setHeat, rinse, step,
       setFast(on) { const b = st.b; st.fast = !!on; if (b > 0 && b < 1) st.t = T() * (1 - Math.sqrt(1 - b)); apply(); emit('fast'); },
       finish() { st.big = 'plate'; st.eth = 'big'; st.temp = M.BATH.TSET; st.t = T(); st.b = 1; st.heaterOn = false; st.seen = true; water = M.BATH.big.water1; apply(); emit('done'); },
-      reset() { st = Object.assign({}, B0); water = M.BATH.big.water0; drag = carry = rinseA = null; R.bounce = null; bubbles = []; apply(); },
-      destroy() { fit.stop(); svg.remove(); },
+      reset() { st = Object.assign({}, B0); water = M.BATH.big.water0; drag = carry = rinseA = rinseD = null; R.bounce = null; R.rinseBack = null; bubbles = []; apply(); },
+      destroy() { fit.stop(); drags.forEach(d => d.destroy()); svg.remove(); },
       get busy() { return !!rinseA; },
     };
   }
@@ -3058,7 +3474,7 @@ const Scenes = (() => {
     let compareRun = o.compare || null;
     const ownClip = !o.clipId, clipId = o.clipId || uid('mclip');
     const svg = mkSvg(host, 'sc-detect' + (o.compact ? ' compact' : ''), '0 0 480 300', '검출 — 페트리 접시 두 개에 놓인 잎과 스포이트');
-    let V, defs, R = {}, dropA = null, back = null, sel = 0, dragP = null;
+    let V, defs, R = {}, dropA = null, back = null, sel = 0, dragP = null, drags = [];
     const fit = fitSvg(svg, pxu => { if (R.dHit) R.dHit.setAttribute('r', r2(Math.max(14, 24 / pxu))); });
     const sc = () => (view === 'compact' ? 0.62 : view === 'tall' ? 0.6 : 0.74);
     function build() {
@@ -3085,8 +3501,9 @@ const Scenes = (() => {
         const tg = el('g', { class: 'obj leaf-target' }, svg);
         el('circle', { cx, cy, r: V.r * 0.98, class: 'hit' }, tg);
         el('circle', { cx, cy, r: V.r + 3, class: 'ring', 'stroke-width': 1.6 }, tg);
-        tg.addEventListener('click', () => { if (!cfg.readOnly && !dropA) drop(lf.key); });
+        tg.addEventListener('click', () => { if (!cfg.readOnly && !dropA && !dragP) acted(o.history, () => drop(lf.key)); });
         R['tgt' + i] = tg;
+        R['zone' + i] = el('circle', { cx, cy, r: V.r + 3, class: 'drop-zone', 'data-drop': lf.key, 'aria-label': lf.label, 'data-noexport': '' }, svg);
       });
       /* 시약병(갈색 유리) */
       const [bx, by] = V.bottle, s = view === 'wide' ? 1 : 0.85, bg = el('g', { class: 'bottle', transform: `translate(${bx} ${by}) scale(${s})` }, svg);
@@ -3108,7 +3525,26 @@ const Scenes = (() => {
       el('ellipse', { cx: 8, cy: 14, rx: 9.5, ry: 15, class: 'grip-hl' }, inner);
       el('rect', { x: -4, y: -4, width: 24, height: 126, rx: 8, class: 'ring', 'stroke-width': 1.6 / sc() }, inner);
       keyable(R.dropper, '스포이트 — 끌어서 잎 위에서 놓거나, ←→로 잎을 고르고 Enter로 떨어뜨리기', 'button', onDropperKey);
-      if (!cfg.readOnly) bindDrag(R.dropper, svg, { start: startD, move: moveD, end: endD });
+      drags.forEach(d => d.destroy()); drags = [];
+      const zones = () => cfg.leaves.map((_, i) => R['zone' + i]);
+      if (!cfg.readOnly) drags.push(dragOn(R.dropper, svg, {
+        label: '스포이트', history: o.history, needTarget: false,
+        targets: zones,
+        disabled: () => cfg.readOnly || !!dropA || !!back,
+        onPress: i => { dragP = { off: [R.dTip[0] - i.x, R.dTip[1] - i.y], press: true }; },
+        onStart: () => { if (dragP) { dragP.press = false; R.dropper.classList.add('lifted'); } },
+        onMove: i => { if (!dragP) return; placeDropper([i.x + dragP.off[0], i.y + dragP.off[1]]); const n = leafAt(R.dTip); markOver(zones(), n ? R['zone' + cfg.leaves.indexOf(n.cfg)] : null); },
+        onTap: () => { dragP = null; },
+        onDrop: () => {
+          R.dropper.classList.remove('lifted'); dragP = null;
+          const n = leafAt(R.dTip);
+          if (!n) return false;
+          if (cfg.dropped[n.cfg.key]) { if (o.onAgain) o.onAgain(n.cfg.key); return false; }
+          drop(n.cfg.key, R.dTip.slice()); return true;
+        },
+        onRevert: () => { R.dropper.classList.remove('lifted'); dragP = null; back = { from: R.dTip.slice(), t: 0 }; },
+        describe: () => '스포이트로 검출 용액을 한 방울 떨어뜨렸어요',
+      }));
       R.drop = el('circle', { r: 3.2, class: 'droplet', display: 'none' }, svg);
       R.drop.style.fill = M.solution();
       show(R.dropper, !cfg.readOnly);
@@ -3133,19 +3569,8 @@ const Scenes = (() => {
       R.cmp.appendChild(th);
       txt(R.cmp, x + w / 2, y + h - 6, 'lb-s mid', compareRun.bleached ? '탈색한 잎' : '탈색하지 않은 잎');
     }
-    /* 스포이트 끌기 */
-    function startD(p) { if (cfg.readOnly || dropA || back) return false; dragP = { off: [R.dTip[0] - p.x, R.dTip[1] - p.y] }; R.dropper.classList.add('lifted'); return dragP; }
-    function moveD(p) { if (!dragP) return; placeDropper([p.x + dragP.off[0], p.y + dragP.off[1]]); }
-    function endD(ctx, moved, cancel) {
-      R.dropper.classList.remove('lifted');
-      if (!dragP) return; dragP = null;
-      const tip = R.dTip;
-      if (!cancel && moved) {
-        const hit = Object.values(R.leaves).find(n => Math.hypot(tip[0] - n.cx, tip[1] - n.cy) < V.r * 0.95);
-        if (hit) { drop(hit.cfg.key, tip); return; }
-      }
-      back = { from: tip.slice(), t: 0 };
-    }
+    /* 스포이트 끝 아래 잎 */
+    const leafAt = tip => Object.values(R.leaves).find(n => Math.hypot(tip[0] - n.cx, tip[1] - n.cy) < V.r * 0.95);
     function onDropperKey(e) {
       if (cfg.readOnly) return false;
       const keys = Object.keys(R.leaves);
@@ -3155,7 +3580,7 @@ const Scenes = (() => {
         if (o.onAim) o.onAim(keys[sel]);
         return;
       }
-      if (e.key === 'Enter' || e.key === ' ') { drop(keys[sel]); return; }
+      if (e.key === 'Enter' || e.key === ' ') { acted(o.history, () => drop(keys[sel])); return; }
       if (e.key === 'Escape') { placeDropper(V.rest); return; }
       return false;
     }
@@ -3188,9 +3613,9 @@ const Scenes = (() => {
         }
       }
       if (back) {
-        busy = true; back.t += dt; const u = ease(back.t / 0.3);
+        busy = true; back.t += dt; const u = ease(Math.min(1, back.t / BACK_S));
         placeDropper([lerp(back.from[0], V.rest[0], u), lerp(back.from[1], V.rest[1], u)]);
-        if (back.t >= 0.3) back = null;
+        if (back.t >= BACK_S) back = null;
       }
       Object.values(R.leaves).forEach(n => { if (n.step(dt)) busy = true; });
       return busy;
@@ -3213,7 +3638,7 @@ const Scenes = (() => {
       state: () => ({ dropped: Object.assign({}, cfg.dropped), animating: !!dropA || Object.values(R.leaves).some(n => n.animating), hours: cfg.hours, mask: cfg.mask }),
       drop, step,
       reset() { cfg.dropped = {}; dropA = null; back = null; restoreDropped(); placeDropper(V.rest); },
-      destroy() { fit.stop(); svg.remove(); },
+      destroy() { fit.stop(); drags.forEach(d => d.destroy()); svg.remove(); },
       setCompare(run) { compareRun = run; drawCompare(); },
       leafColors: key => { const n = R.leaves[key]; return n ? n.colors : null; },
     };
@@ -3250,7 +3675,7 @@ const Scenes = (() => {
     if (o.lit) st.lit = true;
     if (o.state) Object.assign(st, JSON.parse(JSON.stringify(o.state)));
     const svg = mkSvg(host, 'sc-tubes' + (o.compact ? ' compact' : ''), '0 0 480 300', '검정말 시험관 A(빛)와 B(알루미늄 포일), 향, 현미경');
-    let V, defs, R = {}, lightA = null, bubbles = [], bubT = 0, glow = M.ELODEA.glow.base, glowHold = 0, inc = null, auto = null, plugA = {}, scopeA = null, strip = null, smokeT = 0, dragI = null, hits = [], incKey = '';
+    let V, defs, R = {}, lightA = null, bubbles = [], bubT = 0, glow = M.ELODEA.glow.base, glowHold = 0, inc = null, auto = null, plugA = {}, scopeA = null, strip = null, smokeT = 0, dragI = null, hits = [], incKey = '', drags = [], tubeD = null, tubeB = null;
     const fit = fitSvg(svg, pxu => { hits.forEach(f => f(pxu)); incKey = ''; sizeIncHit(); });
     const ts = () => V.ts, k15 = () => V.ts / 1.5;
     const tubeTop = () => V.bench - 6 * ts() - 153 * ts();
@@ -3299,8 +3724,14 @@ const Scenes = (() => {
         hitRect(hits, el('rect', { x: r2(x - 14 * t), y: r2(y0 - 10 * t), width: r2(28 * t), height: r2(24 * t), class: 'hit' }, T.plug), x, y0 + 2 * t, 28 * t, 24 * t);
         el('rect', { x: r2(x - 11 * t), y: r2(y0 - 6 * t), width: r2(22 * t), height: r2(17 * t), rx: 3, class: 'ring', 'stroke-width': 1.3 }, T.plug);
         if (!o.only || o.only === 'incense') {
-          keyable(T.plug, `시험관 ${side}의 고무마개 — Enter로 열기/닫기`, 'button', e => { if (e.key === 'Enter' || e.key === ' ') togglePlug(side); else return false; });
-          T.plug.addEventListener('click', () => togglePlug(side));
+          keyable(T.plug, `시험관 ${side}의 고무마개 — 누르거나 Enter로 열기/닫기`, 'button', e => { if (e.key === 'Enter' || e.key === ' ') acted(o.history, () => togglePlug(side)); else return false; });
+          T.plug.addEventListener('click', () => acted(o.history, () => togglePlug(side)));
+        }
+        /* 시험관 몸통(검정말): 끌어서 현미경에 놓거나 누르면 그 잎 관찰 · B에 포일이 있으면 누르기 = 포일 벗기기 */
+        if (!o.only) {
+          T.body = el('g', { class: 'obj tube-obj' }, g);
+          hitRect(hits, el('rect', { x: r2(x - 10 * t), y: r2(y0 + 16 * t), width: r2(20 * t), height: r2(138 * t), rx: 4, class: 'hit' }, T.body), x, y0 + 85 * t, 20 * t, 138 * t);
+          el('rect', { x: r2(x - 10.5 * t), y: r2(y0 + 15 * t), width: r2(21 * t), height: r2(140 * t), rx: r2(10 * t), class: 'ring', 'stroke-width': 1.3 }, T.body);
         }
         /* 포일(B) */
         if (side === 'B') {
@@ -3334,6 +3765,12 @@ const Scenes = (() => {
         R.scope = artAt(svg, 'microscope', [0.5, AM.microscope.base], V.scope.x, V.bench, V.scope.h / AM.microscope.H, 'microscope');
         txt(svg, V.scope.x, V.bench + 12, 'lb-s mid', '현미경');
       }
+      /* 놓을 곳(끄는 동안만): 시험관 입구 A·B · 현미경 */
+      R.mouthZ = ['A', 'B'].map(sd => { const [mx, my] = mouth(sd); return el('rect', { x: r2(mx - 13 * t), y: r2(my - 14 * t), width: r2(26 * t), height: r2(24 * t), rx: 4, class: 'drop-zone', 'data-drop': sd, 'aria-label': `시험관 ${sd} 입구`, 'data-noexport': '' }, svg); });
+      if (V.scope && !o.only) { const sw = V.scope.h * 0.62; R.scopeZ = el('rect', { x: r2(V.scope.x - sw / 2), y: r2(V.bench - V.scope.h), width: r2(sw), height: r2(V.scope.h), rx: 8, class: 'drop-zone', 'aria-label': '현미경', 'data-noexport': '' }, svg); }
+      R.leafBit = el('g', { class: 'leaf-bit', display: 'none' }, svg);
+      el('path', { d: 'M0 -9C4 -6 4 5 0 9C-4 5 -4 -6 0 -9Z', class: 'leaf-bit-f' }, R.leafBit);
+      el('path', { d: 'M0 -8V8', class: 'leaf-bit-v' }, R.leafBit);
       R.incG = el('g', { class: 'obj incense' }, svg);
       R.incArt = el('g', {}, R.incG);
       const ih = incLen(), iw = AM.incense.W * ih / ((AM.incense.bottom[1] - AM.incense.top[1]) * AM.incense.H);
@@ -3345,8 +3782,49 @@ const Scenes = (() => {
       R.halo = el('circle', { r: 6, class: 'ember-halo' }, R.incG);
       R.ember = el('circle', { r: 1.8, class: 'ember' }, R.incG);
       R.flame = el('path', { class: 'flame', display: 'none' }, R.incG);
-      keyable(R.incG, '꺼져 가는 향불 — ←→로 시험관 A·B를 고르고 Enter로 넣기', 'button', onIncKey);
-      bindDrag(R.incG, svg, { start: startI, move: moveI, end: endI });
+      keyable(R.incG, '꺼져 가는 향불 — 끌어서 시험관 입구에 넣기 · ←→로 시험관 A·B를 고르고 Enter로 넣기', 'button', onIncKey);
+      drags.forEach(d => d.destroy()); drags = [];
+      drags.push(dragOn(R.incG, svg, {
+        label: '꺼져 가는 향불', history: o.history, needTarget: false,
+        targets: () => R.mouthZ,
+        disabled: () => { if (auto || scopeA || strip || (tubeD && !tubeD.press)) return true; if (!st.lit && !o.lit) { if (o.onWarn) o.onWarn('notLit'); return true; } return false; },
+        onPress: i => { dragI = { off: [inc.x - i.x, inc.y - i.y], press: true, was: st.incense }; },
+        onStart: () => { if (!dragI) return; dragI.press = false; if (st.incense) removeIncense(true); inc.a = -50; apply(); },
+        onMove: i => { if (!dragI || dragI.press) return; inc.x = i.x + dragI.off[0]; inc.y = i.y + dragI.off[1]; drawInc(); const n = nearMouth(); markOver(R.mouthZ, n ? R.mouthZ[n === 'A' ? 0 : 1] : null); },
+        onTap: () => { dragI = null; },
+        onDrop: i => {
+          const d = dragI; dragI = null;
+          const near = i.kind === 'key' ? i.overId : nearMouth();
+          if (near && st.plug[near]) { insert(near); return true; }
+          if (d && d.was) { if (near && o.onWarn) o.onWarn('plug'); goHome(); if (o.onChange) o.onChange(snap(), 'incense'); return true; }   // 시험관에서 꺼낸 것 = 바뀐 상태
+          if (d) { d.plugWarn = !!near; R.incBack = d; }
+          return false;
+        },
+        onRevert: () => { dragI = null; goHome(); },
+        onCancel: () => { const d = R.incBack; R.incBack = null; if (d && d.plugWarn && o.onWarn) o.onWarn('plug'); },
+        describe: () => (st.incense ? `향불을 시험관 ${st.incense}에 넣었어요` : '향불을 받침에 두었어요'),
+      }));
+      if (!o.only) ['A', 'B'].forEach(side => {
+        const T = R.tube[side], name = `시험관 ${side}의 검정말`;
+        drags.push(dragOn(T.body, svg, {
+          label: name, needTarget: false,
+          targets: () => (R.scopeZ ? [R.scopeZ] : []),
+          disabled: () => { if (auto || scopeA || strip || (dragI && !dragI.press)) return true; if (!st.lit) { if (o.onWarn) o.onWarn('notLit'); return true; } return false; },
+          onTap: () => { if (!st.lit) { if (o.onWarn) o.onWarn('notLit'); return; } if (side === 'B' && st.foil) { acted(o.history, () => unwrap()); if (o.onUnwrap) o.onUnwrap(); } else acted(o.history, () => (o.onScopeRequest ? o.onScopeRequest(side) : scope(side))); },
+          onPress: i => { tubeB = null; tubeD = { side, x: i.x, y: i.y, x0: i.x, y0: i.y, press: true }; },
+          onStart: () => { if (tubeD) { tubeD.press = false; drawBit(); } },
+          onMove: i => { if (!tubeD) return; tubeD.x = i.x; tubeD.y = i.y; drawBit(); },
+          onDrop: i => {
+            const d = tubeD; tubeD = null; drawBit();
+            if (!R.scopeZ || !(i.over || i.kind === 'key')) { if (d) tubeB = Object.assign({}, d, { t: 0, fx: d.x, fy: d.y }); return false; }
+            return (o.onScopeRequest ? o.onScopeRequest(side) : scope(side)) !== false;
+          },
+          onRevert: () => { if (tubeD) tubeB = Object.assign({}, tubeD, { t: 0, fx: tubeD.x, fy: tubeD.y }); tubeD = null; drawBit(); },
+          history: o.history,
+          describe: () => `${side}의 잎을 현미경으로 보고 있어요`,
+        }));
+        keyable(T.body, `${name} — 끌어서 현미경에 놓거나 눌러서 잎 관찰${side === 'B' ? '(포일이 있으면 누르기 = 포일 벗기기)' : ''}`, 'button');
+      });
       /* 현미경 시야 */
       R.fieldG = el('g', { class: 'field', display: 'none' }, svg);
       /* 검출 3컷 */
@@ -3358,7 +3836,7 @@ const Scenes = (() => {
     /* ── 향 ── */
     function sizeIncHit() {
       if (!R.incHit) return;
-      const pxu = fit.pxu(), inTube = !!st.incense && !auto && !dragI, w = Math.max(18, 44 / pxu), y0 = inTube ? 22 * k15() : -10, key = `${r2(w)}|${y0}`;
+      const pxu = fit.pxu(), inTube = !!st.incense && !auto && !(dragI && !dragI.press), w = Math.max(18, 44 / pxu), y0 = inTube ? 22 * k15() : -10, key = `${r2(w)}|${y0}`;
       if (key === incKey) return; incKey = key;
       R.incHit.setAttribute('x', r2(-w / 2)); R.incHit.setAttribute('width', r2(w));
       R.incHit.setAttribute('y', r2(y0)); R.incHit.setAttribute('height', r2(R.incLen - y0));
@@ -3379,7 +3857,7 @@ const Scenes = (() => {
         const w = fh * 0.38;
         R.flame.setAttribute('d', `M${r2(inc.x)} ${r2(inc.y - fh)}C${r2(inc.x + w)} ${r2(inc.y - fh * 0.45)} ${r2(inc.x + w)} ${r2(inc.y)} ${r2(inc.x)} ${r2(inc.y + 0.5)}C${r2(inc.x - w)} ${r2(inc.y)} ${r2(inc.x - w)} ${r2(inc.y - fh * 0.45)} ${r2(inc.x)} ${r2(inc.y - fh)}Z`);
       } else show(R.flame, false);
-      const inTube = !!st.incense && !auto && !dragI;
+      const inTube = !!st.incense && !auto && !(dragI && !dragI.press);
       if (g < 0.6 && !inTube) {
         const s = smokeT, h = 26 * kk;
         R.smoke.setAttribute('d', `M${r2(inc.x)} ${r2(inc.y - 2)}c${r2(Math.sin(s * 1.3) * 4)} ${r2(-h * 0.3)} ${r2(-4 + Math.sin(s) * 3)} ${r2(-h * 0.55)} ${r2(Math.sin(s * 0.8) * 3)} ${r2(-h)}`);
@@ -3394,27 +3872,15 @@ const Scenes = (() => {
       apply(); if (o.onChange) o.onChange(snap(), 'plug');
     }
     function plugXf(side, u) { const t = ts(); return `translate(${r2(16 * t * u)} ${r2(-3 * t * u)}) rotate(${r2(24 * u)} ${V[side]} ${r2(tubeTop())})`; }
-    function startI(p) {
-      if (auto || scopeA || strip) return false;
-      if (!st.lit && !o.lit) { if (o.onWarn) o.onWarn('notLit'); return false; }
-      if (st.incense) removeIncense(true);
-      dragI = { off: [inc.x - p.x, inc.y - p.y] };
-      inc.a = -50; apply();
-      return dragI;
+    /* 향불 끝(불씨) 가까운 시험관 입구 */
+    const nearMouth = () => ['A', 'B'].find(sd => Math.hypot(inc.x - mouth(sd)[0], inc.y - mouth(sd)[1] - 6 * ts()) < 16 * k15() + 8);
+    /* 끄는 잎 조각(시험관 → 현미경) */
+    function drawBit() {
+      const d = tubeD && !tubeD.press ? tubeD : tubeB;
+      show(R.leafBit, !!d);
+      if (d) R.leafBit.setAttribute('transform', `translate(${r2(d.x)} ${r2(d.y)}) scale(${r2(k15() * 1.2)})`);
     }
-    function moveI(p) { if (!dragI) return; inc.x = p.x + dragI.off[0]; inc.y = p.y + dragI.off[1]; drawInc(); }
-    function endI(ctx, moved, cancel) {
-      if (!dragI) return; dragI = null;
-      if (!cancel) {
-        const near = ['A', 'B'].find(s => Math.hypot(inc.x - mouth(s)[0], inc.y - mouth(s)[1] - 6 * ts()) < 16 * k15() + 8);
-        if (near) {
-          if (!st.plug[near]) { if (o.onWarn) o.onWarn('plug'); goHome(); return; }
-          insert(near); return;
-        }
-      }
-      goHome();
-    }
-    function goHome() { auto = { kind: 'home', t: 0, from: Object.assign({}, inc), to: homePose(), T: 0.35 }; }
+    function goHome() { auto = { kind: 'home', t: 0, from: Object.assign({}, inc), to: homePose(), T: BACK_S }; }
     function insert(side) {
       Object.assign(inc, tubePose(side));
       st.incense = side;
@@ -3530,6 +3996,7 @@ const Scenes = (() => {
         T.plug.setAttribute('aria-pressed', String(st.plug[side]));
         T.plug.setAttribute('aria-label', `시험관 ${side}의 고무마개 — ${st.plug[side] ? '열림, Enter로 닫기' : '닫힘, Enter로 열기'}`);
         if (T.foil) show(T.foil, st.foil);
+        if (T.body) T.body.setAttribute('aria-label', `시험관 ${side}의 검정말 — ${side === 'B' && st.foil ? '눌러서 포일 벗기기, ' : ''}끌어서 현미경에 놓거나 눌러서 잎 관찰`);
       });
       drawInc();
       drawField();
@@ -3556,6 +4023,7 @@ const Scenes = (() => {
         R.tube.A.bub.innerHTML = '';
         bubbles.forEach(b => el('circle', { cx: r2(b.x), cy: r2(b.y), r: r2(b.r), class: 'bub' }, R.tube.A.bub));
       }
+      if (tubeB) { tubeB.t += dt; const u = ease(Math.min(1, tubeB.t / BACK_S)); tubeB.x = lerp(tubeB.fx, tubeB.x0, u); tubeB.y = lerp(tubeB.fy, tubeB.y0, u); if (tubeB.t >= BACK_S) tubeB = null; drawBit(); }
       /* 마개 */
       Object.keys(plugA).forEach(s => { plugA[s].t += dt; if (plugA[s].t >= M.TIME.plugOpen) delete plugA[s]; });
       /* 향 자동·제자리 */
@@ -3575,7 +4043,7 @@ const Scenes = (() => {
       }
       /* 불씨 밝기: A 속 → 0.3초에 1.0 + 불꽃 → 넣고 있는 동안 0.8 · 그 밖 → 0.35 */
       let target = M.ELODEA.glow.base;
-      if (st.incense === 'A' && !auto && !dragI) { if (glowHold > 0) { glowHold -= dt; target = M.ELODEA.glow.burst; } else target = M.ELODEA.glow.hold; }
+      if (st.incense === 'A' && !auto && !(dragI && !dragI.press)) { if (glowHold > 0) { glowHold -= dt; target = M.ELODEA.glow.burst; } else target = M.ELODEA.glow.hold; }
       const rate = target > glow ? 3.4 : 1.2;
       glow += clamp(target - glow, -rate * dt, rate * dt);
       /* 현미경으로 옮기기 */
@@ -3591,13 +4059,13 @@ const Scenes = (() => {
     build();
     return {
       svg,
-      set(s) { if (s.state) { st = Object.assign(JSON.parse(JSON.stringify(E0)), JSON.parse(JSON.stringify(s.state))); lightA = null; auto = null; scopeA = null; strip = null; dragI = null; plugA = {}; bubbles = []; glow = M.ELODEA.glow.base; inc = Object.assign({}, st.incense ? tubePose(st.incense) : homePose()); apply(); } },
+      set(s) { if (s.state) { st = Object.assign(JSON.parse(JSON.stringify(E0)), JSON.parse(JSON.stringify(s.state))); lightA = null; auto = null; scopeA = null; strip = null; dragI = null; tubeD = null; tubeB = null; plugA = {}; bubbles = []; drawBit(); glow = M.ELODEA.glow.base; inc = Object.assign({}, st.incense ? tubePose(st.incense) : homePose()); apply(); } },
       setView(v) { const nv = o.compact ? 'compact' : (v === 'tall' ? 'tall' : 'wide'); if (nv !== view) { view = nv; build(); } },
       state: () => Object.assign(snap(), { glow: +glow.toFixed(2), playing: !!lightA, busy: !!(auto || scopeA || strip || lightA) }),
       play, skip: () => { if (lightA) finishLight(); }, togglePlug, autoInsert, unwrap,
       removeIncense(instant) { if (!st.incense && !auto) return; if (instant) { st.incense = null; auto = null; Object.assign(inc, homePose()); apply(); } else removeIncense(); }, scope, detect, setSide, closeField, step,
-      reset() { st = JSON.parse(JSON.stringify(E0)); if (o.lit) st.lit = true; lightA = auto = scopeA = strip = dragI = null; plugA = {}; bubbles = []; glow = M.ELODEA.glow.base; inc = homePose(); apply(); },
-      destroy() { fit.stop(); svg.remove(); },
+      reset() { st = JSON.parse(JSON.stringify(E0)); if (o.lit) st.lit = true; lightA = auto = scopeA = strip = dragI = tubeD = tubeB = null; plugA = {}; bubbles = []; glow = M.ELODEA.glow.base; inc = homePose(); drawBit(); apply(); },
+      destroy() { fit.stop(); drags.forEach(d => d.destroy()); svg.remove(); },
       get glow() { return glow; },
     };
   }
@@ -3645,9 +4113,9 @@ const Scenes = (() => {
 const SHAPE_KO = { band: '띠', circle: '동그라미', star: '별' };
 const TEXT = {
   steps: [
-    { id: 'mask', short: '가리기', title: '검은 종이로 잎 가리기', how: '검은 종이를 골라 잎 위에 끌어다 놓아요. 종이는 잎의 앞뒤를 모두 가려요.', fine: '시작할 때 잎에는 녹말이 없다고 정했어요(전날 어두운 곳에 둔 화분).' },
-    { id: 'light', short: '빛', title: '빛을 쬐고 잎 따기', how: '빛을 쬘 시간을 고르고 ▶ 빛 쬐기를 눌러요.', fine: '빛을 쬐는 시간은 화면에서 줄여 보여 줘요.' },
-    { id: 'bath', short: '탈색', title: '에탄올에 물중탕하기', how: '에탄올이 든 비커를 물이 든 큰 비커에 넣고, 큰 비커를 가열 장치에 올려요. 이렇게 데우는 것을 물중탕이라고 해요.', fine: '실제로는 70~80 ℃의 물에서 약 10분 걸려요. 화면에서는 시간을 줄여 보여 줘요.' },
+    { id: 'mask', short: '가리기', title: '검은 종이로 잎 가리기', how: '검은 종이를 골라 잎 위에 끌어다 놓아요. 종이는 잎의 앞뒤를 모두 가려요. 받침으로 끌어 놓으면 떼어져요.', fine: '시작할 때 잎에는 녹말이 없다고 정했어요(전날 어두운 곳에 둔 화분).' },
+    { id: 'light', short: '빛', title: '빛을 쬐고 잎 따기', how: '빛을 쬘 시간을 고르고 ▶ 빛 쬐기를 눌러요. 창밖의 해를 끌어 1시간·4시간 자리에 놓아도 돼요. 빛을 쬔 뒤 잎을 끌어 접시에 놓으면 두 장을 따요.', fine: '빛을 쬐는 시간은 화면에서 줄여 보여 줘요.' },
+    { id: 'bath', short: '탈색', title: '에탄올에 물중탕하기', how: '에탄올이 든 비커를 물이 든 큰 비커에 넣고, 큰 비커를 가열 장치에 올려요. 이렇게 데우는 것을 물중탕이라고 해요. 탈색이 끝나면 잎을 끌어 물 접시에 놓아 헹궈요.', fine: '실제로는 70~80 ℃의 물에서 약 10분 걸려요. 화면에서는 시간을 줄여 보여 줘요.' },
     { id: 'detect', short: '검출', title: '검출 용액 떨어뜨리기', how: '스포이트를 끌어 잎 위에서 놓아요. 아이오딘-아이오딘화 칼륨 용액이 한 방울 떨어져요.', fine: '용액을 잎이 덮일 만큼 떨어뜨린 것으로 나타냈어요.' },
   ],
   mask: {
@@ -3700,7 +4168,7 @@ const TEXT = {
     test: 'A: 엽록체가 청람색으로 변했어요 · B: 엽록체가 청람색으로 변하지 않았어요.',
     unwrap: 'B의 포일을 벗겼어요. B의 검정말에서는 기포가 보이지 않아요.',
     incenseHow: '마개를 눌러 연 뒤 향을 끌어 시험관 입구에 넣어요. 단추를 누르면 마개를 열고 바로 넣어요.',
-    scopeHow: '잎 한 장을 떼어 400배로 관찰해요. B는 포일을 벗기고 관찰해요.',
+    scopeHow: '잎 한 장을 떼어 400배로 관찰해요. 시험관을 끌어 현미경에 놓아도 돼요. B는 포일을 벗기고 관찰해요(포일을 누르면 벗겨져요).',
     testHow: '잎을 에탄올에 물중탕해 탈색한 뒤 검출 용액을 떨어뜨려 엽록체를 봐요.',
   },
   runsEmpty: '실험을 끝내면 결과가 여기에 모여요. 빛 쬔 시간을 바꿔 견줘 보세요.',
@@ -3868,8 +4336,9 @@ const HELP = {
   how: `<ol><li><b>01 잎 가리기</b> — 위의 단계 순서대로 해요. ① 검은 종이를 골라 잎에 붙이고 ② 빛을 쬔 뒤 잎 두 장을 따요. ③ 에탄올 비커를 물이 든 큰 비커에 넣고 가열 장치에 올려 초록색을 빼요. ④ 스포이트를 끌어 잎에 검출 용액을 떨어뜨려요. 빛 쬔 시간을 바꿔 다시 하면 결과가 아래에 모여요.</li>
     <li><b>02 검정말 시험관</b> — ▶ 햇빛에 두기를 누른 뒤, 향불 · 현미경 · 검출을 차례로 해 보며 A와 B를 견줘요.</li>
     <li><b>03 탐구 질문</b> — 간이 실험을 해 보고 내 문장으로 답해요. 모범 답안을 열면 처음 답안은 잠기고, 아래에 다시 쓸 수 있어요.</li>
+    <li>장면 속 물체는 손이나 마우스로 직접 끌거나 눌러서 바꿔요(종이·해·잎·비커·스포이트·향·마개·포일·시험관). 오른쪽 단추로도 같은 일을 해요. <b>되돌리기</b>(<kbd>Ctrl</kbd>+<kbd>Z</kbd>)는 마지막 조작 하나를 취소해요.</li>
     <li>장면 오른쪽 위 <b>결과 저장</b>으로 지금 장면을 그림으로 남겨요.</li></ol>`,
-  keys: '끌 수 있는 물체(종이·비커·스포이트·향)는 <kbd>Tab</kbd>으로 고른 뒤 <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd>로 움직이거나 자리를 고르고 <kbd>Enter</kbd>로 놓아요 · 종이 크기 <kbd>+</kbd> <kbd>−</kbd> · 종이 떼기 <kbd>Delete</kbd> · 비커 들기 취소 <kbd>Esc</kbd>',
+  keys: '끌 수 있는 물체(종이·해·잎·비커·스포이트·향·시험관)는 <kbd>Tab</kbd>으로 고른 뒤 <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd>로 움직이거나 자리를 고르고 <kbd>Enter</kbd>로 놓아요 · 종이 크기 <kbd>+</kbd> <kbd>−</kbd> · 종이 떼기 <kbd>Delete</kbd> · 들기 취소 <kbd>Esc</kbd> · 되돌리기 <kbd>Ctrl</kbd>+<kbd>Z</kbd>',
   model: `<ul><li>시작할 때 잎에는 녹말이 없다고 정했어요. 실제 실험에서는 전날 화분을 어두운 곳에 두어 잎의 녹말을 없애요.</li>
     <li>빛을 쬔 시간에 따른 녹말의 양은 「없음 · 옅음 · 진함」 3단계로 나타낸 교육용 모델값이에요. 실제로는 빛의 세기, 온도, 식물의 상태에 따라 달라요.</li>
     <li>용액과 잎의 색은 대표색이에요. 실제 색은 용액의 진하기와 잎의 상태에 따라 조금씩 달라요. 옅은 청람색은 회색빛·보랏빛으로 보이기도 해요.</li>
@@ -3882,8 +4351,8 @@ const HELP = {
 };
 
 /* ───────── 광합성으로 만들어진 양분 확인하기(정식판) — 01 잎 가리기 · 02 검정말 시험관 · 03 탐구 질문 ───────── */
-const APP_VERSION = '1.1';
-const APP_DATE = '2026-12-11';
+const APP_VERSION = '1.2';
+const APP_DATE = '2026-12-12';
 const { $, $$, icon, toast, announce, store, esc } = SS;
 const M = Model;
 
@@ -3926,7 +4395,7 @@ SS.init({
   theory: () => theoryHtml({ last: lastRun() }),
   capture: id => captureInfo(id),
   learnItems,
-  onScreen: (id, prev) => { if (prev === 'leaf' && id !== 'leaf') settleLeaf(); if (prev === 'elodea' && id !== 'elodea' && typeof tubes !== 'undefined') settleEl(); if (id === 'quest' && quest) quest.render(); },
+  onScreen: (id, prev) => { if (prev === 'leaf' && id !== 'leaf') settleLeaf(); if (prev === 'elodea' && id !== 'elodea' && typeof tubes !== 'undefined') settleEl(); if (id === 'quest' && quest) quest.render(); if (id === 'leaf' || id === 'elodea') setTimeout(() => { syncUndo(); if (id === 'leaf') coachLeaf(); else coachEl(); }, 0); },
   onWipe: wipeAll,
 });
 
@@ -3950,10 +4419,15 @@ const host = n => { const d = document.createElement('div'); d.className = 'sc-h
 const H = { mask: host('mask'), light: host('light'), bath: host('bath'), detect: host('detect'), replay: host('replay') };
 const vw = () => (stageLeaf.clientWidth && stageLeaf.clientWidth < 600 ? 'tall' : 'wide');
 const sc = {};
-sc.mask = Scenes.Mask(H.mask, { view: vw(), clipId: 'maskClip', mask: run.mask, onMask, onMiss: () => say(TEXT.mask.miss, true), onPlace: m => announce(TEXT.mask.placed(SHAPE_KO[m.shape])) });
-sc.light = Scenes.Light(H.light, { view: vw(), clipId: 'maskClip', mask: run.mask, hours: run.hours, lit: run.lit, picked: run.picked, onLit, onPicked, onPickRequest: pickLeaves });
-sc.bath = Scenes.Bath(H.bath, { view: vw(), bath: run.bath || undefined, onChange: onBath, onWarn: onBathWarn, onCarry: onCarry });
-sc.detect = Scenes.Detect(H.detect, { view: vw(), clipId: 'maskClip', mask: run.mask, hours: run.hours, leaves: LEAVES(run.bleached !== false), dropped: run.dropped, onDrop, onAgain: () => say(TEXT.detect.again, true), onAim: k => announce(k === 'covered' ? '가렸던 잎 위' : '가리지 않은 잎 위') });
+/* 되돌리기(v1.2): 장면 속 끌기·누르기와 같은 일을 하는 단추 한 번 = 한 단계. 단계를 옮기면 비운다 */
+const runSnap = () => { const s = JSON.parse(JSON.stringify(run)); if (sc.bath) { const b = sc.bath.state(); delete b.state; delete b.water; delete b.rinsing; s.bath = b; } return s; };
+const histLeaf = Drag.history({ get: runSnap, set: s => { maskLive = false; restoreSnap(s); }, onChange: () => syncUndo() });
+const histEl = Drag.history({ get: () => { const s = JSON.parse(JSON.stringify(elo)); s.tubes = Object.assign({}, tubes.state()); delete s.tubes.glow; delete s.tubes.playing; delete s.tubes.busy; return s; }, set: s => { elo = s; tubes.set({ state: s.tubes || {} }); save(); renderObsCtl(); $('#elSay').textContent = elSayFor(); announce('되돌렸어요.'); }, onChange: () => syncUndo() });
+function undoable(f) { const pre = histLeaf.get(); const r = f(); if (r !== false) histLeaf.push(pre); return r; }
+sc.mask = Scenes.Mask(H.mask, { view: vw(), clipId: 'maskClip', mask: run.mask, history: histLeaf, onMask, onMiss: () => say(TEXT.mask.miss, true), onPlace: m => announce(TEXT.mask.placed(SHAPE_KO[m.shape])) });
+sc.light = Scenes.Light(H.light, { view: vw(), clipId: 'maskClip', mask: run.mask, hours: run.hours, lit: run.lit, picked: run.picked, history: histLeaf, onLit, onPicked, onPickRequest: pickLeaves, onSun: sunTo });
+sc.bath = Scenes.Bath(H.bath, { view: vw(), bath: run.bath || undefined, history: histLeaf, onChange: onBath, onWarn: onBathWarn, onCarry: onCarry });
+sc.detect = Scenes.Detect(H.detect, { view: vw(), clipId: 'maskClip', mask: run.mask, hours: run.hours, leaves: LEAVES(run.bleached !== false), dropped: run.dropped, history: histLeaf, onDrop, onAgain: () => say(TEXT.detect.again, true), onAim: k => announce(k === 'covered' ? '가렸던 잎 위' : '가리지 않은 잎 위') });
 let rep = null;
 const SC_ORDER = ['mask', 'light', 'bath', 'detect'];
 const curScene = () => (replay ? rep : sc[SC_ORDER[view]]);
@@ -4050,6 +4524,7 @@ function canNext(i) {
 }
 function syncPanel() {
   const c = $('#stepCtl');
+  syncUndo();
   $('#prevBtn').hidden = replay || view === 0;
   const nb = $('#nextBtn');
   nb.hidden = !!replay || view === 3;
@@ -4102,10 +4577,33 @@ function showScene() {
 function goView(i) {
   if (i < 0 || i > run.step) return;
   replay = null; if (rep) { rep.destroy(); rep = null; }
-  view = i; save();
+  view = i; save(); histLeaf.clear();
   if (i === 3) prepDetect();
   showScene(); renderPanel();
   announce(`${i + 1}단계 ${TEXT.steps[i].short}`);
+  coachLeaf();
+}
+/* 처음 한 번 안내(물체 옆, 첫 조작이나 4초 뒤 사라지고 다시 띄우지 않음) */
+const COACH = [['.tray-item', '검은 종이를 잎 위로 끌어 보세요', 'paper'], ['.sun-obj.free', '해를 끌어 시간을 보내 보세요', 'sun'], ['.beaker-obj', '비커를 끌어 옮겨 보세요', 'beaker'], ['.dropper', '스포이트를 잎 위로 끌어 보세요', 'dropper']];
+let coachT = 0;
+function coachLeaf() {
+  clearTimeout(coachT);
+  coachT = setTimeout(() => {
+    if (SS.screen() !== 'leaf' || replay) return;
+    const [sel, t, key] = COACH[view], e = H[SC_ORDER[view]].querySelector(sel);
+    if (e) Drag.coach(e, t, { key });
+  }, 450);
+}
+function coachEl() { clearTimeout(coachT); coachT = setTimeout(() => { if (SS.screen() === 'elodea' && tubes.state().lit) { const e = elHost.querySelector('.incense'); if (e) Drag.coach(e, '향을 끌어 시험관 입구에 넣어 보세요', { key: 'incense' }); } }, 450); }
+function syncUndo() {
+  const a = $('#undoLeaf'), b = $('#undoEl');
+  if (a) { a.disabled = !histLeaf.size || !!replay; a.hidden = !!replay; }
+  if (b) b.disabled = !histEl.size;
+}
+function undoNow() {
+  const s = SS.screen();
+  if (s === 'leaf' && !replay) { if (!histLeaf.undo()) announce('되돌릴 조작이 없어요.'); }
+  else if (s === 'elodea') { if (!histEl.undo()) announce('되돌릴 조작이 없어요.'); }
 }
 function nextStep() {
   if (view < run.step) { goView(view + 1); return; }
@@ -4174,8 +4672,15 @@ function playLight() {
   run.lit = false; run.picked = false;
   sc.light.play(run.hours); syncPanel();
 }
+/* 해를 끌어 놓음 = 그 시간만큼 빛을 쬠(빛 쬐기 단추와 같은 결과, 단추는 0·1·4시간 다 됨) */
+function sunTo(h) {
+  if (run.lit) beginChange(1, TEXT.light.changed);
+  run.hours = h; run.lit = false; run.picked = false; save();
+  sc.detect.set({ hours: h });
+  sc.light.lightNow(h);
+}
 function onLit(h) { run.lit = true; run.hours = h; save(); syncPanel(); announce(TEXT.light.lit(h)); }
-function pickLeaves() { if (sc.light.pick()) syncPanel(); }
+function pickLeaves() { const ok = sc.light.pick(); if (ok) syncPanel(); return ok; }
 function onPicked() { run.picked = true; save(); syncPanel(); announce(TEXT.light.picked); }
 /* ── ③ 탈색 ── */
 let bathName = '';
@@ -4291,8 +4796,10 @@ const stageEl = $('#stageEl'), elHost = document.createElement('div');
 elHost.className = 'sc-host'; stageEl.appendChild(elHost);
 const vwEl = () => (stageEl.clientWidth && stageEl.clientWidth < 600 ? 'tall' : 'wide');
 const tubes = Scenes.Tubes(elHost, {
-  view: vwEl(), state: elo.tubes || undefined,
-  onLit: () => { elSay(TEXT.el.lit); syncEl(); },
+  view: vwEl(), state: elo.tubes || undefined, history: histEl,
+  onUnwrap: () => elSay(TEXT.el.unwrap),
+  onScopeRequest: side => { if (elo.obs !== 'scope') setObs('scope'); const ok = tubes.scope(side); syncEl(); return ok; },
+  onLit: () => { elSay(TEXT.el.lit); syncEl(); coachEl(); },
   onIncense: side => { elo.incense[side] = side === 'A' ? '밝게 타오름' : '변화 없음'; saveEl(); elSay(side === 'A' ? TEXT.el.incA : TEXT.el.incB); syncEl(); },
   onScope: side => { elo.micro[side] = true; saveEl(); elSay(elo.micro.A && elo.micro.B ? TEXT.el.scopeBoth : TEXT.el.scopeOne(side)); syncEl(); },
   onTest: () => { elo.test = true; saveEl(); elSay(TEXT.el.test); syncEl(); },
@@ -4368,7 +4875,7 @@ function renderObsTable() { const t = $('#obsTable'), h = obsTableHtml('obs-t').
 const obsCount = () => OBS_ROWS.reduce((n, [k]) => n + ['A', 'B'].filter(s => obsCell(k, s) !== '—').length, 0);
 function elReset() {
   const snap = JSON.parse(JSON.stringify(elo));
-  elo = EL0(); tubes.reset(); saveEl(); renderObsCtl(); $('#elSay').textContent = elSayFor();
+  elo = EL0(); tubes.reset(); saveEl(); histEl.clear(); renderObsCtl(); $('#elSay').textContent = elSayFor();
   toast('검정말 시험관을 처음으로 돌렸어요', { action: '되돌리기', onAction: () => { elo = snap; tubes.set({ state: snap.tubes || {} }); save(); renderObsCtl(); $('#elSay').textContent = elSayFor(); } });
 }
 function settleEl() { const s = tubes.state(); if (s.playing) tubes.skip(); if (s.busy) for (let i = 0; i < 40; i++) tubes.step(0.1); }
@@ -4437,7 +4944,7 @@ function wipeAll() {
   run = RUN0(); elo = EL0(); runs = []; replay = null; if (rep) { rep.destroy(); rep = null; }
   setClip(null);
   sc.mask.set({ mask: null }); sc.light.set({ mask: null, hours: 4, lit: false, picked: false }); sc.bath.reset(); sc.detect.reset();
-  tubes.reset(); view = 0; save(); saveRuns();
+  tubes.reset(); view = 0; save(); saveRuns(); histEl.clear();
   renderRuns(); goView(0); renderObsCtl(); $('#elSay').textContent = elSayFor();
 }
 
@@ -4467,39 +4974,52 @@ function bind() {
   $('#runsRow').addEventListener('click', e => { const b = e.target.closest('.run-b'); if (!b) return; const r = runs[+b.dataset.i]; if (replay && replay.t === r.t) closeReplay(); else openReplay(r); });
   $('#replayX').addEventListener('click', closeReplay);
   const c = $('#stepCtl');
-  const pickRadio = b => { const g = b.parentElement.dataset.radio; if (g === 'shape') setShape(b.dataset.v); else if (g === 'hours') setHours(+b.dataset.v); };
+  const pickRadio = b => { const g = b.parentElement.dataset.radio; if (g === 'shape') undoable(() => setShape(b.dataset.v)); else if (g === 'hours' && +b.dataset.v !== run.hours) undoable(() => setHours(+b.dataset.v)); };
   c.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b.getAttribute('role') === 'radio') { pickRadio(b); return; }
-    if (b.id === 'lightBtn') playLight();
+    if (b.id === 'lightBtn') undoable(playLight);
     else if (b.id === 'skipBtn') { sc.light.skip(); syncPanel(); }
-    else if (b.id === 'pickBtn') pickLeaves();
-    else if (b.dataset.bath === 'eth') { sc.bath.place('eth', 'big'); syncPanel(); }
-    else if (b.dataset.bath === 'big') { sc.bath.place('big', 'plate'); syncPanel(); }
+    else if (b.id === 'pickBtn') undoable(() => sc.light.pick() && (syncPanel(), true));
+    else if (b.dataset.bath === 'eth') { undoable(() => sc.bath.place('eth', 'big')); syncPanel(); }
+    else if (b.dataset.bath === 'big') { undoable(() => sc.bath.place('big', 'plate')); syncPanel(); }
     else if (b.dataset.bath === 'heat') { sc.bath.toggleHeat(); syncPanel(); }
-    else if (b.dataset.bath === 'rinse') { sc.bath.rinse(); syncPanel(); }
+    else if (b.dataset.bath === 'rinse') { undoable(() => sc.bath.rinse()); syncPanel(); }
     else if (b.id === 'fastChip') { sc.bath.setFast(b.getAttribute('aria-pressed') !== 'true'); syncPanel(); }
     else if (b.id === 'skipBleach') skipBleach();
-    else if (b.dataset.drop) { sc.detect.drop(b.dataset.drop); syncPanel(); }
+    else if (b.dataset.drop) { undoable(() => sc.detect.drop(b.dataset.drop)); syncPanel(); }
     else if (b.id === 'rebleach') rebleach();
     else if (b.id === 'againBtn') againRun();
     else if (b.id === 'toElodea') SS.go('elodea');
   });
   radioKeys(c, pickRadio);
+  let rngPre = null;   // 슬라이더는 놓을 때 한 단계
   c.addEventListener('input', e => {
     if (e.target.id !== 'sizeRng' || !run.mask) return;
+    if (!rngPre) rngPre = histLeaf.get();
     const m = M.clampMask(Object.assign({}, run.mask, { size: +e.target.value }));
     sc.mask.set({ mask: m }); onMask(m, false);
+  });
+  c.addEventListener('change', e => { if (e.target.id === 'sizeRng' && rngPre) { histLeaf.push(rngPre); rngPre = null; } });
+  $('#undoLeaf').innerHTML = `${icon('undo')}<span>되돌리기</span>`;
+  $('#undoEl').innerHTML = `${icon('undo')}<span>되돌리기</span>`;
+  $('#undoLeaf').addEventListener('click', undoNow);
+  $('#undoEl').addEventListener('click', undoNow);
+  document.addEventListener('keydown', e => {   // Ctrl+Z(⌘Z) = 되돌리기(글 쓰는 칸 밖에서)
+    if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== 'z') return;
+    if (e.target.closest && e.target.closest('input:not([type="range"]),textarea,select,[contenteditable="true"]')) return;
+    if ($('#modal').open || $('#drawer').open) return;
+    e.preventDefault(); undoNow();
   });
   /* 02 */
   $('#elLight').addEventListener('click', () => { if (tubes.play()) { elSay(TEXT.el.playing); syncEl(); } });
   $('#obsSeg').addEventListener('click', e => { const b = e.target.closest('[data-obs]'); if (b && !b.disabled) setObs(b.dataset.obs); });
   $('#obsCtl').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
-    const k = b.dataset.el;
-    if (k === 'incA' || k === 'incB') tubes.autoInsert(k.slice(-1));
-    else if (k === 'foil') { tubes.unwrap(); elSay(TEXT.el.unwrap); }
-    else if (k === 'scopeA' || k === 'scopeB') tubes.scope(k.slice(-1));
+    const k = b.dataset.el, pre = histEl.get(), keep = r => { if (r !== false) histEl.push(pre); };
+    if (k === 'incA' || k === 'incB') keep(tubes.autoInsert(k.slice(-1)));
+    else if (k === 'foil') { keep(tubes.unwrap()); elSay(TEXT.el.unwrap); }
+    else if (k === 'scopeA' || k === 'scopeB') keep(tubes.scope(k.slice(-1)));
     else if (k === 'test') tubes.detect('A');
     else if (b.dataset.side) tubes.setSide(b.dataset.side);
     syncEl();
@@ -4511,7 +5031,7 @@ function bind() {
   new ResizeObserver(() => { tubes.setView(vwEl()); syncEl(); }).observe(stageEl);
 }
 bind();
-renderRail(); renderRuns(); showScene(); if (view === 3) prepDetect(); renderPanel();
+renderRail(); renderRuns(); showScene(); if (view === 3) prepDetect(); renderPanel(); syncUndo();
 renderObsCtl(); $('#elSay').textContent = elSayFor();
 SS.tabBadge('quest', quest.progress() ? `${quest.progress()}/${QUESTIONS.length}` : '');
 if (SS.screen() === 'quest') quest.render();
